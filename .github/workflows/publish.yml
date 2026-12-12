@@ -2,7 +2,7 @@ name: 更新親子活動與發布網站
 
 on:
   schedule:
-    # GitHub Actions uses UTC. 00:00 UTC is 08:00 in Taiwan.
+    # 00:00 UTC = 08:00 Asia/Taipei on the same weekday.
     - cron: '0 0 * * 3,4,5'
   workflow_dispatch:
   push:
@@ -10,6 +10,8 @@ on:
     paths:
       - 'site/**'
       - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/publish.yml'
 
 permissions:
   contents: read
@@ -20,6 +22,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -29,36 +32,73 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Test activity conversion
-        run: python -m unittest discover -s scripts
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: Test dates and filters
-        run: node --test tests/events.test.mjs
-      - uses: actions/cache@v4
-        with:
-          path: site/data/events.json
-          key: kids-events-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: kids-events-
+      - name: Test activity feeds, dates and filters
+        run: |
+          python -m unittest discover -s scripts
+          node --test tests/events.test.mjs
+      - name: Restore last published data for partial source outages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/vnd.github.raw+json' \
+            "repos/$GITHUB_REPOSITORY/contents/data/events.json?ref=gh-pages" > previous.json
+          python -m json.tool previous.json > /dev/null
+          cp previous.json site/data/events.json
       - name: Collect upcoming activities
         run: python scripts/refresh.py
       - name: Validate public files
         run: python scripts/validate.py
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v6
         with:
-          path: site
-  deploy:
+          name: website
+          path: site/
+          retention-days: 2
+          if-no-files-found: error
+
+  publish:
     needs: refresh
-    permissions:
-      pages: write
-      id-token: write
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pages: write
     steps:
-      - name: Publish to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v5
+        with:
+          ref: gh-pages
+          path: published
+      - uses: actions/download-artifact@v7
+        with:
+          name: website
+          path: website
+      - name: Publish validated files to the Pages branch
+        run: |
+          test -f website/index.html && test -s website/data/events.json || exit 1
+          rsync -a --delete --exclude='.git' --exclude='.nojekyll' website/ published/
+          cd published
+          touch .nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Update family activities and site from ${GITHUB_SHA:0:7}"
+            git push origin HEAD:gh-pages
+          fi
+      - name: Request a Pages build and verify the deployed commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          api="repos/$GITHUB_REPOSITORY/pages/builds"
+          commit=$(git -C published rev-parse HEAD)
+          gh api -X POST "$api" --silent
+          for i in {1..36}; do
+            sleep 5
+            status=$(gh api "$api/latest" --jq '[.commit, .status] | join(" ")')
+            echo "$status"
+            if [[ "$status" == "$commit built" ]]; then exit 0; fi
+            if [[ "$status" == "$commit errored" ]]; then exit 1; fi
+          done
+          exit 1
