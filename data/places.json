@@ -282,5 +282,36 @@
       "https://www.tcam.museum/zh/visit",
       "https://www.tcam.museum/zh/contact"
     ]
+  },
+  {
+    "id": "ikea-taichung-smaland",
+    "title": "斯莫蘭魔法森林・兒童遊戲室",
+    "city": "台中",
+    "venue": "IKEA 台中店 3F",
+    "address": "台中市南屯區向上路二段168號3樓",
+    "time": "平日 12:00–21:00，假日 10:00–22:00",
+    "price": "免費",
+    "cost": "專人看顧的兒童遊戲室，免費入場。",
+    "setting": "室內",
+    "description": "到三樓的斯莫蘭魔法森林，讓孩子在專人看顧下玩遊戲，家長可以趁這段時間在店內選購。",
+    "notes": "入場依身高而定，請先向台中店確認預約方式與可遊玩時段。三樓另有哺集乳室，遊戲室可洽詢免費尿布。",
+    "age": "限身高 95–115 公分的兒童",
+    "category": "其他活動",
+    "url": "https://www.ikea.com.tw/zh/store/tai-chung/info",
+    "source": "IKEA 台中店",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "references": [
+      "https://www.ikea.com.tw/zh/customerservice/faq",
+      "https://www.ikea.com.tw/zh/store/tai-chung/facility"
+    ],
+    "retail": true
   }
 ]

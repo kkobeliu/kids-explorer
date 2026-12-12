@@ -1,6 +1,6 @@
 import { icon } from './icons.js';
 import { cities, dateTimeTW, upcoming, dateSpan, matchingSlot, filterBase, sortResults, officialPhoto,
-         dateLabel, shortDay, addDays, weekday, dayNumber, dayKey, parseDay } from './events.js?v=3';
+         dateLabel, shortDay, addDays, weekday, dayNumber, dayKey, parseDay } from './events.js?v=4';
 import { withLocation } from './locations.js';
 
 const $ = selector => document.querySelector(selector);
@@ -26,7 +26,7 @@ const choices = {
   date: ['活動日期', 'calendar', '今天','明天','本週末','下週末','近 7 天'],
   price: ['費用', 'ticket', '免費', '付費', '待確認'],
   setting: ['場地', 'home', '室內', '戶外', '室內外', '待確認'],
-  category: ['類型', 'grid', '手作體驗','自然探索','親子展覽','故事閱讀','劇場表演','科學探索','戶外遊玩','其他活動','常設景點'],
+  category: ['類型', 'grid', '百貨賣場','手作體驗','自然探索','親子展覽','故事閱讀','劇場表演','科學探索','戶外遊玩','其他活動','常設景點'],
   sort: ['', 'sort', '推薦排序','日期由近到遠','免費優先']
 };
 for (const el of $$('[data-icon]')) el.outerHTML = icon(el.dataset.icon);
@@ -88,7 +88,9 @@ function showMonth(base) {
 }
 function picture(e, detail = false) {
   const photo = e.photo;
-  const fallback = `<div class="no-photo"><b>${esc(e.category)}</b><span>${esc(e.venue)}</span></div>`;
+  const headline = e.retail ? e.venue : e.category;
+  const caption = e.retail ? (e.age === '依主辦單位公告' ? e.locality : e.age) : e.venue;
+  const fallback = `<div class="no-photo"><b>${esc(headline)}</b><span>${esc(caption)}</span></div>`;
   if (!photo) return fallback;
   const poster = /海報|宣傳/.test(photo.label);
   const source = detail ? `<a class="credit" href="${safeUrl(photo.page)}" target="_blank" rel="noopener noreferrer">${esc(photo.label)} · ${esc(photo.credit)} ${icon('external')}</a>` :
@@ -169,6 +171,8 @@ function render(reset = true) {
   const url = new URL(location.href);
   if (state.locality && state.view === 'explore') url.searchParams.set('area', state.locality);
   else url.searchParams.delete('area');
+  if (state.category === '百貨賣場' && state.view === 'explore') url.searchParams.set('venue', 'mall');
+  else url.searchParams.delete('venue');
   if (url.href !== location.href) history.replaceState(null, '', url);
   if (reset) pageSize = 12;
   events = upcoming(all,dateTimeTW());
@@ -180,7 +184,8 @@ function render(reset = true) {
   const displayed = sortResults(matches,state.sort,today());
   const cal = state.view === 'calendar', bookmarks = state.view === 'saved';
   const hasFilter = state.city || state.price || state.setting || state.category || state.q || (!cal && state.date);
-  $('#heading').textContent = cal ? dateLabel(state.date) : bookmarks ? '我的收藏' : hasFilter ? '搜尋結果' : '探索活動';
+  $('#heading').textContent = cal ? dateLabel(state.date) : bookmarks ? '我的收藏' :
+    state.category === '百貨賣場' ? '百貨賣場' : hasFilter ? '搜尋結果' : '探索活動';
   $('#total').textContent = `共 ${displayed.length} 項`;
   const info = $('#applied');
   info.hidden = !hasFilter && !bookmarks && !cal;
@@ -287,7 +292,8 @@ function about() {
     <p>活動排定於台灣時間每週三、四、五早上 8 點更新。GitHub Actions 可能因排隊稍晚完成。</p>
     <p>${updated ? '最近一次查詢　' + esc(updated.replace('T',' ').slice(0,16)) : '本次未取得更新時間。'}</p>
     <h3>活動從哪裡來？</h3>
-    <p>限期活動取自文化部 iCulture 藝文活動開放資料與臺北市立動物園公告。另參考 OPENTIX 兩廳院文化生活等官方頁面，補充票價及入場資訊。常設景點由本站依場館公告整理，開放時間以平日排程為準。</p>
+    <p>限期活動取自文化部 iCulture、臺北市立動物園與商場公告。另參考 OPENTIX 兩廳院文化生活等官方頁面，補充票價及入場資訊。常設景點由本站依場館公告整理，開放時間以平日排程為準。</p>
+    <p>在「類型」選「百貨賣場」，可查看新光三越、遠東巨城、台茂、尚順、IKEA 等場所的親子活動。部分門市只用圖片或社群貼文公告，本站無法涵蓋所有場次。請留意會員、預約、年齡和消費限制。</p>
     <h3>出門前再確認</h3>
     <p>日期篩選包含有明確場次的活動及展期內可能開放的場館。票價、可預約名額、休館或停辦資訊請以各活動的官方連結為準。場地推估會在活動內頁標示。</p>
     <p>活動圖片取自主辦單位、OPENTIX、文化部與各地場館的公開頁面。點選圖片下方的來源可核對原始資訊。場館或動物照片僅供認識地點與主題，並非當次活動紀錄。若沒有合適圖片，會顯示場館名稱。首頁插畫由 AI 生成。</p>
@@ -319,11 +325,14 @@ function goHome() {
 function route() {
   const hash = location.hash.slice(1), view = views.includes(hash) ? hash : 'explore';
   if (panel.open) panel.close();
-  const initialArea = new URLSearchParams(location.search).get('area');
+  const params = new URLSearchParams(location.search);
+  const initialArea = params.get('area');
+  const retail = view === 'explore' && !hash.startsWith('event=') && params.get('venue') === 'mall';
   const match = view === 'explore' && !hash.startsWith('event=') &&
     all.find(e => e.locality === initialArea);
-  if (match) {
-    Object.assign(state,defaults,{city:match.city, locality:match.locality});
+  if (match || retail) {
+    Object.assign(state, defaults, {city:match?.city || '', locality:match?.locality || '', category:retail ? '百貨賣場' : ''});
+    $('#keyword').value = '';
     navigate(view);
   } else navigate(view, true);
   scrollTo(0,0);
