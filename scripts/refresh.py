@@ -1,4 +1,5 @@
 """Build a Taiwan-local snapshot from cultural, zoo and retail event calendars."""
+import argparse
 import hashlib
 import html
 import json
@@ -352,7 +353,29 @@ def retail_events(name, loader, now):
         return None
 
 
-def refresh(output=OUTPUT):
+def recover(events, missing, checked, backups, now):
+    """Use the most recently verified copy of each missing feed, including empty results."""
+    known = {e["id"] for e in events}
+    today = now.date().isoformat()
+    stale = []
+    for feed in missing:
+        def stamp(snapshot):
+            default = "" if feed in snapshot.get("unavailableFeeds", ()) else snapshot.get("updatedAt", "")
+            return snapshot.get("retailCheckedAt", {}).get(feed, default)
+        backup = max(backups, key=stamp, default={})
+        last = stamp(backup)
+        if feed in RETAIL_FEEDS and last:
+            checked[feed] = last
+        if feed not in RETAIL_FEEDS or not last.startswith(today + "T"):
+            stale.append(feed)
+        for event in backup.get("events", ()):
+            if event.get("feed") == feed and event["id"] not in known and event["end"] >= today:
+                events.append(event)
+                known.add(event["id"])
+    return stale
+
+
+def refresh(output=OUTPUT, previous=None):
     now = datetime.now(TZ).replace(microsecond=0)
     with ThreadPoolExecutor(max_workers=3) as pool:
         feeds = dict(zip(FEEDS, pool.map(download, FEEDS)))
@@ -369,29 +392,35 @@ def refresh(output=OUTPUT):
                           if not g["link"] and (not g["image"] or not g["description"])})
         details.update(zip(lookups, pool.map(detail_for, lookups)))
     events = build(groups, details)
+    checked = {}
     for source, future in {"zoo": zoo_future, **retail}.items():
         rows = future.result()
         if rows is None:
             missing.append(source)
         else:
             events.extend(rows)
-    if missing and output.exists():
-        # Preserve still-current rows from unavailable feeds until the next run.
-        known = {e["id"] for e in events}
-        for event in json.loads(output.read_text(encoding="utf-8"))["events"]:
-            if (event["id"] not in known and event.get("feed") in missing
-                    and event["end"] >= now.date().isoformat()):
-                events.append(event)
+            if source in RETAIL_FEEDS:
+                checked[source] = now.isoformat()
+    if missing:
+        backups = [json.loads(path.read_text(encoding="utf-8"))
+                   for path in (previous, output) if path and path.exists()]
+        missing = recover(events, missing, checked, backups, now)
+    save(output, events, now, missing, checked)
+    print(f'OPENTIX details received for {sum(bool(details[url]) for url in links)}/{len(links)} programs.')
 
+
+def save(output, events, now, missing, checked):
     events.sort(key=lambda event: (event["start"], event["time"], event["id"]))
-    snapshot = {"updatedAt": now.isoformat(), "unavailableFeeds": missing, "events": events}
+    snapshot = {"updatedAt": now.isoformat(), "unavailableFeeds": missing,
+                "retailCheckedAt": dict(sorted(checked.items())), "events": events}
     output.parent.mkdir(parents=True, exist_ok=True)
     tmp = output.with_suffix(".tmp")
     tmp.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(output)
     print(f'{len(events)} events. {dict(Counter(e["city"] for e in events))}')
-    print(f'OPENTIX details received for {sum(bool(details[url]) for url in links)}/{len(links)} programs.')
 
 
 if __name__ == "__main__":
-    refresh()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--previous", type=Path, help="last successfully published feed")
+    refresh(previous=parser.parse_args().previous)

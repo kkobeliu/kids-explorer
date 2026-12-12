@@ -125,6 +125,20 @@ class TestRefresh(unittest.TestCase):
                 refresh.refresh(output)
             self.assertEqual(output.read_text(), '{"events":[]}')
 
+    def test_retail_fallback_uses_individual_timestamps_including_empty_listings(self):
+        refresh.RETAIL_FEEDS["mall"] = None
+        row = {"id":"mall-a", "feed":"mall", "end":"2027-04-28"}
+        old = {"updatedAt":"2027-01-01T12:00:00+08:00", "events":[row],
+               "retailCheckedAt":{"mall":"2026-12-31T08:00:00+08:00"}}
+        fresh = {"updatedAt":"2026-12-30T09:00:00+08:00", "events":[],
+                 "retailCheckedAt":{"mall":"2027-01-01T08:01:00+08:00"}}
+        events, checked = [], {}
+        self.assertEqual(refresh.recover(events, ["mall"], checked, [old, fresh], self.now), [])
+        self.assertEqual(checked, fresh["retailCheckedAt"])
+        self.assertEqual(events, [])
+        self.assertEqual(refresh.recover(events, ["mall"], checked, [old], self.now), ["mall"])
+        self.assertEqual(events, [row])
+
     def test_partial_outage_preserves_unexpired_missing_feed(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "events.json"
