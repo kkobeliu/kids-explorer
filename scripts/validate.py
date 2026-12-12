@@ -66,6 +66,13 @@ def main():
     data = SITE / "data"
     snapshot = json.loads((data / "events.json").read_text(encoding="utf-8"))
     places = json.loads((data / "places.json").read_text(encoding="utf-8"))
+    photos = json.loads((data / "photos.json").read_text(encoding="utf-8"))
+    for group in ("animals", "events"):
+        for key, item in photos[group].items():
+            check_url(item["src"])
+            check_url(item["page"])
+            for field in ("label", "credit", "alt"):
+                require(item[field].strip(), f"missing {field} for photo {key!r}")
     stamp = datetime.fromisoformat(snapshot["updatedAt"])
     require(stamp.tzinfo is not None, "updatedAt must identify a time zone")
     events = snapshot["events"]

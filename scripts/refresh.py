@@ -11,6 +11,7 @@ from datetime import datetime
 from http.client import HTTPException
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.parse import quote, urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 from opentix import fetch_details
@@ -158,14 +159,40 @@ def excerpt(description):
     return text[:comma if comma > 0 else 79].rstrip("、 ") + "…"
 
 
+def culture_image(value):
+    """Only accept first-party program uploads. Exclude default iCulture artwork."""
+    if not isinstance(value, str) or len(value) > 2048:
+        return ""
+    try:
+        parsed = urlsplit(urljoin("https://cloud.culture.tw/", html.unescape(value.strip())))
+    except ValueError:
+        return ""
+    if parsed.netloc != "cloud.culture.tw" or parsed.scheme != "https":
+        return ""
+    if not re.fullmatch(r"/e_new_upload/(?:cms/image|task|signinImage)/[\w ./()%-]+\.(?:jpe?g|png|webp)", parsed.path, re.I):
+        return ""
+    if ".." in parsed.path or re.search(r"%2[eEfF]", parsed.path):
+        return ""
+    return "https://cloud.culture.tw" + quote(parsed.path, safe="/%")
+
+
+def page_image(page):
+    for tag in re.findall(r"<meta\b[^>]*>", page, re.I):
+        if not re.search(r"""property\s*=\s*["']og:image["']""", tag, re.I):
+            continue
+        match = re.search(r"""content\s*=\s*["']([^"']+)["']""", tag, re.I)
+        if match:
+            return culture_image(match[1])
+    return ""
+
+
 def detail_for(uid):
     """Occasionally iCulture leaves the summary empty in JSON but not in HTML."""
     try:
         with urlopen(DETAIL + uid, timeout=12) as response:
             page = response.read(1_500_000).decode("utf-8")
         found = re.search(r'class="about-show">([\s\S]*?)</div>', page)
-        if found:
-            return {"description": excerpt(clean(found[1]))}
+        return {"description": excerpt(clean(found[1])) if found else "", "image":page_image(page)}
     except (OSError, HTTPException, ValueError):
         pass
     return {}
@@ -220,6 +247,7 @@ def collect(feeds, now):
                 group = groups.setdefault(key, {
                     "feed": feed, "title": title, "description": description,
                     "kind": kind, "link": link, "slots": {},
+                    "image": culture_image(row.get("imageUrl")),
                 })
                 group["slots"][(slot["start"], slot["time"], slot["end"])] = (slot, show)
     return groups
@@ -242,7 +270,9 @@ def build(groups, details):
             category = "劇場表演"
         price, cost = pricing(slots[min(slots)][1], info, bool(group["link"]))
         setting, inferred = setting_of(venue, title)
-        description = info.get("description") or excerpt(group["description"])
+        description = excerpt(group["description"])
+        if group["link"] or not description:
+            description = info.get("description") or description
         notes = [info["notes"]] if info.get("notes") else []
         sold = [slot for slot in sessions
                 if slot["start"] + "T" + slot["time"][:5] in info.get("soldOut", ())]
@@ -287,7 +317,7 @@ def build(groups, details):
             "age": info.get("age", "依主辦單位公告"), "notes": "".join(notes),
             "url": group["link"] or DETAIL + uid,
             "source": "OPENTIX 兩廳院文化生活" if group["link"] else "文化部 iCulture",
-            "image": info.get("image", ""),
+            "image": info.get("image") or group.get("image", ""),
             **extra,
         })
     return events
@@ -305,8 +335,9 @@ def refresh(output=OUTPUT):
     with ThreadPoolExecutor(max_workers=3) as pool:
         zoo_future = pool.submit(zoo_events, now)
         details = dict(zip(links, pool.map(fetch_details, links)))
-        empty = sorted({key[0] for key, g in groups.items() if not g["link"] and not g["description"]})
-        details.update(zip(empty, pool.map(detail_for, empty)))
+        lookups = sorted({key[0] for key, g in groups.items()
+                          if not g["link"] and (not g["image"] or not g["description"])})
+        details.update(zip(lookups, pool.map(detail_for, lookups)))
     events = build(groups, details)
     zoo = zoo_future.result()
     if zoo is None:

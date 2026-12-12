@@ -1,0 +1,41 @@
+{
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://kkobeliu.github.io/kids-explorer/index.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "https://kkobeliu.github.io/kids-explorer/index.html"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "https://kkobeliu.github.io/kids-explorer/assets/:path*"
+    },
+    {
+      "source": "/data/:path*",
+      "destination": "https://kkobeliu.github.io/kids-explorer/data/:path*"
+    },
+    {
+      "source": "/app.js",
+      "destination": "https://kkobeliu.github.io/kids-explorer/app.js"
+    },
+    {
+      "source": "/icons.js",
+      "destination": "https://kkobeliu.github.io/kids-explorer/icons.js"
+    },
+    {
+      "source": "/locations.js",
+      "destination": "https://kkobeliu.github.io/kids-explorer/locations.js"
+    },
+    {
+      "source": "/events.js",
+      "destination": "https://kkobeliu.github.io/kids-explorer/events.js"
+    },
+    {
+      "source": "/styles.css",
+      "destination": "https://kkobeliu.github.io/kids-explorer/styles.css"
+    }
+  ]
+}

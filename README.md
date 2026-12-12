@@ -1,6 +1,6 @@
 # 小小探險家
 
-[瀏覽親子活動網站](https://kkobeliu.github.io/kids-explorer/) · [更新與發布紀錄](https://github.com/kkobeliu/kids-explorer/actions/workflows/publish.yml)
+[瀏覽親子活動網站](https://kids-dayout-tw.vercel.app/) · [GitHub Pages](https://kkobeliu.github.io/kids-explorer/) · [更新與發布紀錄](https://github.com/kkobeliu/kids-explorer/actions/workflows/publish.yml)
 
 這是一個適合手機、平板與電腦使用的繁體中文親子活動指南，涵蓋台北、桃園、新竹縣市、苗栗和台中。選取地區後可再選擇鄉鎮市區，活動卡會顯示場館及可查證的詳細地址。可依地區、日期、費用、室內外場地及活動類型篩選，或在月曆找出行日。愛心收藏只存在使用者當前瀏覽器。
 
@@ -11,6 +11,10 @@
 - 網站只發布通過驗證的資料。部分來源中斷時，程式會嘗試保留上次成功取得且尚未過期的該來源資料。主要來源全面失敗時會中止發布，保留既有網站。最新完整資料位於 gh-pages 分支的 data/events.json，main 分支的 JSON 為初始備份。
 - 另有人工整理的常設景點，附基本開放日、票價與來源。常設資料請定期核對 `site/data/places.json`。篩選展期不代表當日必有活動或有票。場地推估、票價不明及假日異動請看內頁與官方公告。
 - 此專案由 GitHub Actions 驗證與更新 gh-pages 分支，GitHub Pages 使用 Deploy from a branch 的 gh-pages 根目錄。依 [GitHub 規範](https://docs.github.com/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/disabling-and-enabling-a-workflow)，公開儲存庫若連續 60 天沒有活動，排程可能自動停用，可在 Actions 重新啟用。
+
+## 分享網址
+
+Vercel Hobby 使用 deploy/vercel/ 中的設定，將網頁、公開素材與資料請求轉至 GitHub Pages。更新內容只需要原有的 GitHub Actions 排程，網址列會保留 Vercel 網域。若日後增加新的根目錄檔案，請更新對應的 rewrites 並在 deploy/vercel/ 重新發布。不同網域的瀏覽器收藏各自獨立。
 
 ## 本機檢查
 
@@ -28,4 +32,4 @@ python3 -m http.server 3000 --directory site
 
 ## 素材
 
-封面與活動主題示意圖由 AI 生成，非活動現場紀錄。標題使用[源泉圓體](https://github.com/ButTaiwan/gensen-font) 2.100 的繁體中文子集，依 [SIL OFL 1.1](site/assets/OFL.txt) 授權。
+首頁插畫由 AI 生成。活動圖片優先使用對應節目的 OPENTIX 海報、文化部官方活動圖片或逐筆核對的場館與動物園照片。來源和圖說保存在 site/data/photos.json 及活動資料中，圖片由來源網站提供。無圖時顯示活動類型與場館。標題使用[源泉圓體](https://github.com/ButTaiwan/gensen-font) 2.100 的繁體中文子集，依 [SIL OFL 1.1](site/assets/OFL.txt) 授權。

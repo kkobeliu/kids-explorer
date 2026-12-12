@@ -93,6 +93,18 @@ class TestRefresh(unittest.TestCase):
         data["offers"].update(lowPrice=500, highPrice=1200)
         self.assertIn("500～1200", refresh.pricing(show_info, parse(), True)[1])
 
+    def test_images_only_from_matched_event(self):
+        url = "/e_new_upload/signinImage/2026-12-07/program/羊羊得意.jpg"
+        tag = '<meta property="og:image" content="' + url + '">'
+        self.assertIn('%E7%BE%8A', refresh.page_image(tag))
+        self.assertEqual(refresh.page_image('<meta property="og:image" content="/assets/images/BANNER_1200X630.jpg">'), "")
+        self.assertEqual(refresh.page_image('<img src="' + url + '">'), "")
+        self.assertEqual(refresh.culture_image("https://cloud.culture.tw.example.org" + url), "")
+        self.assertEqual(refresh.culture_image("/e_new_upload/task/a/../../b.jpg"), "")
+        item = dict(row(show()), imageUrl=url)
+        result, = refresh.build(refresh.collect({4:[item]}, self.now), {})
+        self.assertEqual(result["image"], refresh.page_image(tag))
+
     def test_failed_download_leaves_snapshot_intact(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "events.json"
@@ -110,7 +122,7 @@ class TestRefresh(unittest.TestCase):
                 {"id": "expired", "feed": 4, "end": "2000-05-01"}
             ]}))
             data = {6: [row(show(date="2099/01/01"))]}
-            with patch.object(refresh, "download", side_effect=data.get), patch.object(refresh, "zoo_events", return_value=[]):
+            with patch.object(refresh, "download", side_effect=data.get), patch.object(refresh, "zoo_events", return_value=[]), patch.object(refresh, "detail_for", return_value={}):
                 refresh.refresh(output)
             result = json.loads(output.read_text())
             self.assertEqual(len(result["events"]), 2)

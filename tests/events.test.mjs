@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   addDays, cities, dateLabel, dateSpan, dateTimeTW,
-  filterBase, matchingSlot, sortResults, upcoming,
+  filterBase, matchingSlot, sortResults, upcoming, officialPhoto,
 } from '../site/events.js';
 
 const day = '2026-12-12'; // Saturday in Taiwan
@@ -26,6 +26,17 @@ const park = {
   setting: '戶外', price: '免費', notes: '週末開放', days: [6, 0],
 };
 const all = [park, exhibition, story];
+
+test('posters and gallery credits correspond to the exact event or zoo species', () => {
+  const gallery = {events:{story:{src:'verified'}}, animals:{樹獺:{src:'sloth'}}};
+  assert.equal(officialPhoto(story, gallery).src, 'verified');
+  assert.equal(officialPhoto({...story,id:'another'}, gallery), null);
+  const image = 'https://s3.resource.opentix.life/upload/program/123.jpg';
+  assert.equal(officialPhoto({...story,image}, gallery).src, image);
+  assert.equal(officialPhoto({...story,image:'https://unknown.test/123.jpg'}), null);
+  assert.equal(officialPhoto({title:'樹獺繪本'}, gallery), null);
+  assert.equal(officialPhoto({title:'認識樹獺',feed:'zoo'}, gallery).src,'sloth');
+});
 
 test('Taipei midnight and calendar labels are independent of the device timezone', () => {
   assert.equal(dateTimeTW(Date.parse('2026-12-31T15:59:59Z')), '2026-12-31T23:59');
