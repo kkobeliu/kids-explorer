@@ -87,18 +87,21 @@ jobs:
             git commit -m "Update family activities and site from ${GITHUB_SHA:0:7}"
             git push origin HEAD:gh-pages
           fi
-      - name: Request a Pages build and verify the deployed commit
+      - name: Verify Pages publication and request a build if needed
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           api="repos/$GITHUB_REPOSITORY/pages/builds"
           commit=$(git -C published rev-parse HEAD)
-          gh api -X POST "$api" --silent
+          # Some pushes already trigger Pages. Only request a build if none was started.
           for i in {1..36}; do
             sleep 5
             status=$(gh api "$api/latest" --jq '[.commit, .status] | join(" ")')
             echo "$status"
             if [[ "$status" == "$commit built" ]]; then exit 0; fi
             if [[ "$status" == "$commit errored" ]]; then exit 1; fi
+            if [[ "$i" == 3 && "$status" != "$commit "* ]]; then
+              gh api -X POST "$api" --silent
+            fi
           done
           exit 1
