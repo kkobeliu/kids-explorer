@@ -1,0 +1,286 @@
+[
+  {
+    "id": "nmns-dinosaurs",
+    "title": "恐龍時代・找找會動的暴龍",
+    "city": "台中",
+    "venue": "國立自然科學博物館",
+    "address": "臺中市北區館前路1號",
+    "time": "09:00–17:00",
+    "price": "付費",
+    "cost": "展示場全票 120 元，6–11 歲 60 元，未滿 6 歲免費。2026 年每週五 14:00 起展示場免費。",
+    "setting": "室內",
+    "description": "走進生命科學廳一樓的「恐龍時代」，看看機械暴龍怎麼張嘴吼叫，找找甲龍和竊蛋龍的化石，再抬頭找空中的翼龍。",
+    "notes": "週一、除夕及初一休館，週一遇國定假日或補假照常開放。16:30 停止售票。暴龍會突然發出吼聲，怕大聲的孩子可先站遠一點。",
+    "age": "6 歲以下須由成人陪同",
+    "category": "科學探索",
+    "url": "https://www.nmns.edu.tw/ch/exhibitions/galleries/life-science-hall/the-age-of-dinosaurs/",
+    "source": "國立自然科學博物館",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "references": [
+      "https://www.nmns.edu.tw/ch/visit/ticket/",
+      "https://www.nmns.edu.tw/ch/visit/hours/",
+      "https://www.nmns.edu.tw/ch/exhibitions/galleries/life-science-hall/"
+    ]
+  },
+  {
+    "id": "daxi-play",
+    "title": "小孩浴場・木玩具探索遊戲",
+    "city": "桃園",
+    "venue": "大溪木藝生態博物館・溪小宿舍",
+    "address": "桃園市大溪區普濟路84巷3號、4號",
+    "time": "週五至週日 10:00 起分場",
+    "price": "免費",
+    "cost": "免費，須預約。每組最多 3 人，含成人與兒童。",
+    "setting": "室內",
+    "description": "脫下鞋子，走進日式老宿舍。用手摸摸木玩具的紋理、聽聽木塊輕碰的聲音，再和孩子挑本繪本一起讀。",
+    "notes": "週五 10:00、14:00，週末 10:00、13:30、15:10，每場 90 分鐘。每月 20 日 14:00 開放下月預約，遲到 15 分鐘會取消資格。家長請穿襪子，帶預約憑證和身分證明。",
+    "age": "限 3–8 歲兒童與成年照顧者",
+    "category": "親子展覽",
+    "url": "https://wem.fonticket.com/ticket/lqJNda6gP6X4ex1v",
+    "source": "桃園市立大溪木藝生態博物館",
+    "days": [
+      0,
+      5,
+      6
+    ],
+    "references": [
+      "https://wem.tycg.gov.tw/Photo_News_Content_Museums.aspx?n=9676&s=1463881",
+      "https://wem.tycg.gov.tw/cp.aspx?n=9659"
+    ]
+  },
+  {
+    "id": "taipei-zoo",
+    "title": "兒童動物區・拜訪羊駝與迷你馬",
+    "city": "台北",
+    "venue": "臺北市立動物園",
+    "address": "臺北市文山區新光路二段30號",
+    "time": "09:00–16:30",
+    "price": "付費",
+    "cost": "全票 100 元，臺北市民票 60 元，6–11 歲 50 元。未滿 6 歲或持臺北市國小數位學生證免費，優惠需出示證件。",
+    "setting": "戶外",
+    "description": "沿著兒童動物區的農莊小徑，觀察羊駝和迷你馬的耳朵、腳掌有什麼不同。走到動物空中走道下方，記得抬頭找找狐猴。",
+    "notes": "16:00 停止入園，動物展示至 16:30，17:00 閉園。除夕及年度休園期間不開放。請勿自行餵食或拍打欄杆，動物出現時間依現場狀況而定。",
+    "age": "親子共遊",
+    "category": "自然探索",
+    "url": "https://www.zoo.gov.taipei/News_Content.aspx?n=27AD3418659070A4&sms=589C9E9F5E8CEAE4&s=6F9CDDCD0BDE957D",
+    "source": "臺北市立動物園",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "references": [
+      "https://www.zoo.gov.taipei/cp.aspx?n=7D54CBE2525F75B8",
+      "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11",
+      "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11&s=F3BC09EC36168CB6"
+    ]
+  },
+  {
+    "id": "zhudong-park",
+    "title": "鑽山丘隧道、滑磨石子溜滑梯",
+    "city": "新竹",
+    "venue": "竹東台泥親子公園",
+    "address": "新竹縣竹東鎮東寧路一段",
+    "time": "全年開放",
+    "price": "免費",
+    "cost": "公園免費入園",
+    "setting": "戶外",
+    "description": "舊水泥廠的坡地變成了遊戲場。孩子可以穿過綠色水管隧道、沿攀爬網爬上山丘，再從三道磨石子溜滑梯挑一條滑下來。",
+    "notes": "建議白天前往，穿包腳防滑鞋。雨後先確認坡面和滑梯是否乾燥，幼兒攀爬時請就近陪同。",
+    "age": "依各項遊具現場年齡標示",
+    "category": "戶外遊玩",
+    "url": "https://travel.hsinchu.gov.tw/Attraction/Content/9ROALXqaln13",
+    "source": "新竹縣旅遊網",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "references": []
+  },
+  {
+    "id": "hakka-kids",
+    "title": "客庄遊樂去・擂茶互動與繪本探索",
+    "city": "苗栗",
+    "venue": "臺灣客家文化館兒童館",
+    "address": "苗栗縣銅鑼鄉九湖村銅科南路6號",
+    "time": "09:00–17:00",
+    "price": "免費",
+    "cost": "免費入館，好客劇場另購票。",
+    "setting": "室內",
+    "description": "到第三特展室玩體感遊戲，跟著好客龍走進繪本世界。孩子可以在觸控螢幕上試著搗擂茶，再到晴耕雨讀區和家人一起看客語繪本。",
+    "notes": "16:50 停止入館。週二、除夕休館，週二遇國定假日或連假照常開館。兒童館展項開放情況依現場公告。",
+    "age": "親子共玩",
+    "category": "親子展覽",
+    "url": "https://thcdc.hakka.gov.tw/1240/1241/1258/7372/8011/",
+    "source": "臺灣客家文化館",
+    "days": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "references": [
+      "https://thcdc.hakka.gov.tw/1240/1241/1242/1243/110119/post",
+      "https://thcdc.hakka.gov.tw/1240/1241/1242/1246/1639/post"
+    ]
+  },
+  {
+    "id": "taoyuan-books",
+    "title": "親子閱覽區・一起讀世界繪本",
+    "city": "桃園",
+    "venue": "桃園市立圖書館總館",
+    "address": "桃園市桃園區南平路303號",
+    "time": "08:30–21:00，日、一至 17:00",
+    "price": "免費",
+    "cost": "館內閱覽免費。講座和工作坊另依各場公告。",
+    "setting": "室內",
+    "description": "到三樓親子閱覽區選一本喜歡的童書，再去外文童書區找一本看不懂文字的繪本。和孩子輪流看圖說故事，猜一猜下一頁會發生什麼事。",
+    "notes": "國定假日及每月最後一個週四休館。櫃檯在閉館前 30 分鐘停止服務。自由共讀不含定時說故事場次。",
+    "age": "親子共讀",
+    "category": "故事閱讀",
+    "url": "https://www.typl.gov.tw/zh-tw/About/Introduce",
+    "source": "桃園市立圖書館",
+    "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "references": [
+      "https://www.typl.gov.tw/zh-tw/Closed"
+    ]
+  },
+  {
+    "id": "hsinchu-glass",
+    "title": "找找看，哪些日用品是玻璃做的？",
+    "city": "新竹",
+    "venue": "新竹市玻璃工藝博物館",
+    "address": "新竹市東區東大路一段2號",
+    "time": "09:00–17:00",
+    "price": "付費",
+    "cost": "全票 50 元，學生票 30 元。未滿 6 歲兒童、65 歲以上長者及持證新竹市民免費。",
+    "setting": "室內",
+    "description": "在新竹公園的老洋樓裡認識玻璃工藝。走進「玻璃禁閉室」，和孩子找找看，從拖鞋到棉被，有哪些熟悉的物件竟然是玻璃做的？",
+    "notes": "週一、春節及選舉日休館，16:30 停止售票及入館。請攜帶優惠證件，欣賞展品時避免觸碰。",
+    "age": "親子共賞",
+    "category": "親子展覽",
+    "url": "https://tourism.hccg.gov.tw/guide/attractions?item=3558",
+    "source": "新竹市觀光旅遊網",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "references": []
+  },
+  {
+    "id": "taipei-wheel",
+    "title": "搭摩天輪，從高空看台北",
+    "city": "台北",
+    "venue": "臺北市兒童新樂園",
+    "address": "臺北市士林區承德路五段55號",
+    "time": "09:00–17:00，週末至 18:00",
+    "price": "付費",
+    "cost": "入園全票 30 元，7–11 歲 15 元，6 歲以下免費。摩天輪另付每人 30 元，未滿 85 公分或未滿 2 歲幼童符合陪同規定可免費搭乘。",
+    "setting": "戶外",
+    "description": "到三樓露天區搭摩天輪，一圈約 8–10 分鐘。隨著座艙緩緩升高，和孩子一起找找剛才走過的路、遠方的山和腳下的遊樂設施。",
+    "notes": "一般週一及除夕休園。寒暑假、國定假日和連假開園時間另計。遇強風、雷雨或保養可能停駛，部分設施閉園前 30 分鐘就會停止排隊。",
+    "age": "未滿 120 公分須由成人陪同",
+    "category": "戶外遊玩",
+    "url": "https://www.tcap.taipei/cp.aspx?n=57F1A46B66881160",
+    "source": "臺北市兒童新樂園",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "references": [
+      "https://www.tcap.taipei/cp.aspx?n=EE083F2DED91AB99",
+      "https://www.tcap.taipei/cp.aspx?n=10E09534F9A86F01"
+    ]
+  },
+  {
+    "id": "sanyi-wood",
+    "title": "跟著木紋找面具，探索木雕世界",
+    "city": "苗栗",
+    "venue": "三義木雕博物館",
+    "address": "苗栗縣三義鄉廣盛村廣聲新城88號",
+    "time": "09:00–17:00",
+    "price": "付費",
+    "cost": "全票 80 元，學生或苗栗縣民 50 元。未滿 6 歲兒童、65 歲以上長者憑證免費。",
+    "setting": "室內",
+    "description": "從一館的森林區出發，觀察世界各地面具的表情，再上樓找找木雕工具和家具。和孩子選一件作品，猜猜雕刻師先從哪裡下刀。",
+    "notes": "16:30 停止售票及入館。週一及除夕休館，週一遇連假或國定假日照常開館。請帶優惠證件。",
+    "age": "親子共賞",
+    "category": "親子展覽",
+    "url": "https://wood.mlc.gov.tw/content/index.aspx?Parser=1,6,35",
+    "source": "三義木雕博物館",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "references": [
+      "https://wood.mlc.gov.tw/content/index.aspx?Parser=1,7,38"
+    ]
+  },
+  {
+    "id": "taichung-art",
+    "title": "綠美圖角落任務・跟著摺頁玩藝術",
+    "city": "台中",
+    "venue": "臺中市立美術館・綠美圖",
+    "address": "臺中市西屯區中科路2201號",
+    "time": "09:00–17:00，週六至 20:00",
+    "price": "免費",
+    "cost": "可免費探索公共空間的常設教具。進入收費展間參加特展任務須另購票。",
+    "setting": "室內",
+    "description": "先到一樓服務台領取「角落任務」摺頁，找出藏在公共空間裡的三組常設教具。動手操作，對照窗外的景色和牆面的線條，看看建築可以怎麼玩。",
+    "notes": "週一、除夕和初一休館。特展教具隨展期更換，若想順道去圖書館，請留意圖書館國定假日休館。",
+    "age": "全齡",
+    "category": "親子展覽",
+    "url": "https://www.tcam.museum/zh/exhibition/%e8%a7%92%e8%90%bd%e4%bb%bb%e5%8b%99-play-space-plug-in",
+    "source": "臺中市立美術館",
+    "days": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "references": [
+      "https://www.tcam.museum/zh/visit",
+      "https://www.tcam.museum/zh/contact"
+    ]
+  }
+]

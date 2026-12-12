@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf7">
+  <meta name="description" content="探索台北、桃園、新竹、苗栗和台中的兒童活動。依日期、費用和室內外場地找親子展覽、劇場演出與放電好去處。">
+  <title>小小探險家｜親子活動地圖</title>
+  <link rel="icon" href="./assets/sun.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/rounded.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/adventure.webp" as="image">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container bar">
+      <a class="brand display" href="./" aria-label="小小探險家首頁"><img src="./assets/sun.svg" alt="">小小探險家</a>
+      <nav aria-label="主要選單">
+        <a href="#explore" data-view="explore" aria-current="page"><i data-icon="compass"></i><span>探索活動</span></a>
+        <a href="#calendar" data-view="calendar"><i data-icon="calendar"></i><span>活動月曆</span></a>
+        <a href="#saved" data-view="saved"><i data-icon="heart"></i><span>我的收藏</span><b id="saved-count" hidden></b></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="container headline">
+        <h1 class="display">週末<span>去哪玩<svg viewBox="0 0 200 20" aria-hidden="true"><path fill="#ffad1f" d="M1 13Q78 -3 179 6Q198 7 199 14C198 18 196 18 185 16Q97 8 8 18Q-1 19 1 13"/></svg></span>？<svg class="rays" viewBox="0 0 45 48" aria-hidden="true"><path d="m8 20 6-14M20 27l15-11M25 40l13-1" fill="none" stroke="#fa8a26" stroke-width="7" stroke-linecap="round"/></svg></h1>
+        <p>從台北到台中，找一場孩子喜歡的活動</p>
+        <form id="search" role="search">
+          <i data-icon="search"></i>
+          <input id="keyword" type="search" autocomplete="off" placeholder="搜尋活動、地點或關鍵字" aria-label="搜尋活動、地點或關鍵字">
+          <button type="submit">搜尋</button>
+        </form>
+      </div>
+    </div>
+    <div class="container" id="results">
+      <div class="filters">
+        <div id="cities" role="group" aria-label="地區"></div>
+        <div id="choices" role="group" aria-label="篩選條件"></div>
+      </div>
+      <div id="calendar" hidden></div>
+      <div class="listing-head">
+        <div class="summary">
+          <svg class="accent" aria-hidden="true" width="30" height="32" viewBox="0 0 34 34"><path d="M19 4c1-2 3-1 3 .3C24 12 26 14 32 16q3 1 0 3c-6 2-9 5-10 11q-1 3-3 0c-1-6-5-9-10-11q-3-1 0-3C15 14 17 12 19 4" fill="#ffa426"/><path d="M6 0Q7 5 12 6Q7 7 6 12Q5 7 0 6Q5 5 6 0M6 22Q7 27 11 28Q7 29 6 33Q5 29 1 28Q5 27 6 22" fill="#ffc441"/></svg>
+          <h2 class="display" id="heading">探索活動</h2><span id="total" role="status"></span>
+        </div>
+        <div class="tools">
+          <button id="status" type="button" aria-label="資料更新資訊" hidden></button>
+          <div id="order"></div>
+        </div>
+      </div>
+      <div id="applied" hidden></div>
+      <div id="notice" role="status" hidden></div>
+      <section id="cards" aria-labelledby="heading" aria-busy="true">
+        <noscript>請在瀏覽器開啟 JavaScript，才能查詢活動。</noscript>
+      </section>
+      <button type="button" id="more" hidden>查看更多活動<i data-icon="down"></i></button>
+    </div>
+  </main>
+  <footer>
+    <div class="container">
+      <span>小小探險家　·　台灣親子活動指南</span>
+      <button type="button" id="about"><i data-icon="info"></i>資料來源與更新時間</button>
+    </div>
+  </footer>
+  <dialog id="panel" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
