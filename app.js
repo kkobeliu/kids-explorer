@@ -91,7 +91,10 @@ function when(e) {
   if (!e.sessions) return '常設景點';
   const s = e.slot ?? e.sessions[0];
   if (s.range) {
-    if (s.start <= today()) return `活動至 ${dateString(s.end)}`;
+    if (s.start <= today()) {
+      const end = s.end.slice(0,4) === today().slice(0,4) ? shortDay(s.end) : dateString(s.end);
+      return `活動至 ${end}`;
+    }
     return `${dateString(s.start)} – ${shortDay(s.end)}`;
   }
   return (s.start.slice(0,4) !== today().slice(0,4) ? s.start.slice(0,4) + '/' : '') + dateLabel(s.start);
@@ -101,14 +104,16 @@ const settingIcon = e => e.setting === '室內' ? 'home' : e.setting === '待確
 const settingLabel = e => e.setting === '待確認' ? '場地待確認' : e.setting;
 function card(e) {
   const count = e.sessions?.length || 0;
+  const note = count > 1 ? '多場次' : e.slot.range && e.notes.includes('非每日') ? '非每日' : '';
+  const title = e.title.includes('朗朗故事樹/') ? '朗朗故事樹・親子繪本共讀' : e.title;
   return `<article class="card">
     <div class="media">${picture(e)}
       <span class="badge ${priceClass(e)}">${e.price === '待確認' ? '費用待確認' : esc(e.price)}</span>${heart(e)}
     </div>
     <div class="body">
       <div class="tags"><span>${icon('pin')}${esc(e.city)}</span><span>${icon(settingIcon(e))}${esc(settingLabel(e))}</span><span>${esc(e.category)}</span></div>
-      <h3><button type="button" class="open-card" data-open="${esc(e.id)}">${esc(e.title)}</button></h3>
-      <p>${icon('calendar')}<span>${when(e)}　${esc(e.slot.time)}</span>${count > 1 ? '<small>多場次</small>' : ''}</p>
+      <h3><button type="button" class="open-card" data-open="${esc(e.id)}">${esc(title)}</button></h3>
+      <p>${icon('calendar')}<span>${when(e)}　${esc(e.slot.time)}</span>${note ? '<small>' + note + '</small>' : ''}</p>
       <p>${icon('pin')}<span>${esc(e.venue)}</span></p>
     </div>
   </article>`;
@@ -200,7 +205,7 @@ function showPanel(content, id = '') {
   panel.scrollTop = 0;
 }
 function showDetails(e) {
-  const days = e.days?.length === 7 ? '每日' : '每週' + e.days?.map(d=>weekday[d]).join('、');
+  const days = e.days?.length === 7 ? '每日' : '每週' + e.days?.slice().sort((a,b)=>(a+6)%7-(b+6)%7).map(d=>weekday[d]).join('、');
   const range = dateSpan(state.date,today());
   const slot = matchingSlot(e,range) || e.sessions?.[0];
   const description = (s) => `${dateString(s.start)}（${weekday[dayNumber(s.start)]}）${s.range ? ' 至 ' + dateString(s.end) : ''} ${esc(s.time)}`;
@@ -222,6 +227,7 @@ function showDetails(e) {
     </dl>
     <div class="advice"><b>${icon('info')} 行前提醒</b><p>${esc(e.notes)}</p></div>
     <small>資料來源　${esc(e.source)}</small>
+    ${e.references?.length ? `<details class="refs"><summary>更多官方參考資料</summary>${e.references.map((url,i)=>`<a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer">相關網頁 ${i+1} ${icon('external')}</a>`).join('')}</details>` : ''}
     </div>
     <div class="actions"><button type="button" data-share>${icon('share')}分享</button>
     <a target="_blank" href="${safeUrl(e.url)}" rel="noopener noreferrer">查看官方資訊 ${icon('external')}</a></div>`, e.id);

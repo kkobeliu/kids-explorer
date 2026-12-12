@@ -59,7 +59,7 @@ export function filterBase(events, f, saved) {
     if (f.setting && event.setting !== f.setting &&
         !(event.setting === '室內外' && ['室內', '戶外'].includes(f.setting))) return false;
     if (!terms.length) return true;
-    const search = normalize([event.title, event.city, event.venue, event.address, event.description,
+    const search = normalize([event.title, event.city, event.venue, event.address, event.description, event.notes, event.cost,
       event.category, event.setting, event.price, event.age, event.sessions ? '' : '常設景點'].join(' '));
     return terms.every(term => search.includes(term));
   });

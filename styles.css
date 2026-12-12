@@ -173,6 +173,9 @@ details>div{padding:4px 0;font-size:14px}
 .advice{padding:14px 17px;background:#fff6de;border-radius:14px;font-size:15px;margin-bottom:12px}
 .advice b{gap:6px;color:#845313;margin-bottom:5px}
 .details>small{color:var(--muted)}
+.refs{font-size:14px;margin-top:8px}
+.refs a{display:inline-flex;align-items:center;gap:4px;margin:8px 14px 4px 0;color:var(--green)}
+.refs a .icon{width:15px}
 .actions{display:flex;position:sticky;bottom:0;gap:14px;padding:14px 24px calc(14px + env(safe-area-inset-bottom));background:white;border-top:1px solid var(--edge)}
 .actions button,.actions a{justify-content:center;gap:8px}
 .actions a{flex:1}
