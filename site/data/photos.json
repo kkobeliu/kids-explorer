@@ -139,6 +139,13 @@
       "label": "場館實景",
       "alt": "苗栗陶瓷博物館",
       "credit": "苗栗縣政府文化觀光局"
+    },
+    "ikea-taichung-smaland": {
+      "src": "https://www.ikea.com.tw/dairyfarm/tw/pageImages/page__zh_tw_15713865860.jpeg",
+      "page": "https://www.ikea.com.tw/zh/store/tai-chung/info",
+      "credit": "IKEA 台中店",
+      "label": "場館外觀",
+      "alt": "IKEA 台中店藍色建築與黃色招牌"
     }
   },
   "animals": {

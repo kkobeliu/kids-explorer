@@ -45,8 +45,18 @@ jobs:
         run: |
           gh api -H 'Accept: application/vnd.github.raw+json' \
             "repos/$GITHUB_REPOSITORY/contents/data/events.json?ref=gh-pages" > previous.json
-          python -m json.tool previous.json > /dev/null
-          cp previous.json site/data/events.json
+          # A new source can have its first verified snapshot in this push.
+          # Use the most recent complete copy for the outage fallback.
+          python - <<'PY'
+          from datetime import datetime
+          import json
+          from pathlib import Path
+          current, previous = Path('site/data/events.json'), Path('previous.json')
+          def stamp(path):
+              return datetime.fromisoformat(json.loads(path.read_text())['updatedAt'])
+          if stamp(previous) > stamp(current):
+              current.write_bytes(previous.read_bytes())
+          PY
       - name: Collect upcoming activities
         run: python scripts/refresh.py
       - name: Validate public files

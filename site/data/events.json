@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T00:01:57+08:00",
+  "updatedAt": "2026-12-13T00:11:24+08:00",
   "unavailableFeeds": [],
   "events": [
     {
@@ -364,6 +364,41 @@
       "references": [
         "https://museum.post.gov.tw/post/Postal_Museum/museum/north/map.jsp"
       ]
+    },
+    {
+      "feed": "shang",
+      "id": "shang-14595-ffce14c6d330",
+      "city": "苗栗",
+      "venue": "尚順君樂飯店 1F大廳",
+      "address": "苗栗縣頭份市育樂街6號",
+      "title": "聖誕甜甜圈大挑戰",
+      "start": "2026-12-01",
+      "end": "2026-12-27",
+      "time": "時段待確認",
+      "range": true,
+      "sessions": [
+        {
+          "start": "2026-12-01",
+          "end": "2026-12-27",
+          "time": "時段待確認",
+          "range": true
+        }
+      ],
+      "price": "待確認",
+      "cost": "活動費用請洽主辦單位",
+      "age": "依主辦單位公告",
+      "setting": "室內",
+      "inferredSetting": true,
+      "category": "其他活動",
+      "description": "挑戰最狂聖誕錯位攝影，與聖誕老人甜蜜過聖誕~",
+      "notes": "請先向主辦單位確認報名、費用與參加資格。贈券請至尚順購物中心 1F 服務台（育樂街8號）兌換。活動細節請看尚順官方 Facebook 最新公告。",
+      "url": "https://www.ss-plaza.com.tw/%e7%94%9c%e5%9c%88%e8%80%b6%e8%aa%95%e6%85%b6%e5%85%b8-2/",
+      "source": "尚順育樂世界",
+      "image": "https://www.ss-plaza.com.tw/wp-content/uploads/2026/11/%E7%94%9C%E5%9C%88%E8%80%B6%E8%AA%95%E6%85%B6%E5%85%B8FB-1200x900-1.jpg",
+      "references": [
+        "https://www.ss-plaza.com.tw/"
+      ],
+      "retail": true
     },
     {
       "id": "moc-4a34066e818c9177230d",
@@ -849,6 +884,72 @@
       "image": "https://s3.resource.opentix.life/upload/program/1781336018398RIyv3bHAxB.jpeg"
     },
     {
+      "id": "ikea-c8996c6bd0cafae9d316",
+      "feed": "ikea",
+      "title": "IKEA內湖店 聖誕體能大作戰",
+      "city": "台北",
+      "venue": "IKEA 內湖店",
+      "address": "台北市內湖區舊宗路一段128號",
+      "start": "2026-12-19",
+      "end": "2026-12-20",
+      "time": "07:00–07:40",
+      "range": false,
+      "sessions": [
+        {
+          "start": "2026-12-19",
+          "end": "2026-12-19",
+          "time": "07:00–07:40",
+          "range": false
+        },
+        {
+          "start": "2026-12-19",
+          "end": "2026-12-19",
+          "time": "07:40–08:20",
+          "range": false
+        },
+        {
+          "start": "2026-12-19",
+          "end": "2026-12-19",
+          "time": "08:20–09:00",
+          "range": false
+        },
+        {
+          "start": "2026-12-20",
+          "end": "2026-12-20",
+          "time": "07:00–07:40",
+          "range": false
+        },
+        {
+          "start": "2026-12-20",
+          "end": "2026-12-20",
+          "time": "07:40–08:20",
+          "range": false
+        },
+        {
+          "start": "2026-12-20",
+          "end": "2026-12-20",
+          "time": "08:20–09:00",
+          "range": false
+        }
+      ],
+      "price": "付費",
+      "cost": "$300/人",
+      "references": [
+        "https://www.ikea.com.tw/zh/store/nei-hu/info",
+        "https://www.accupass.com/event/2612031231181545194648"
+      ],
+      "setting": "室內",
+      "inferredSetting": true,
+      "category": "其他活動",
+      "description": "和孩子組隊完成跑步與趣味闖關，帶著玩偶隊友一起挑戰跳繩接力、推車補貨等任務。",
+      "age": "親子組年齡限制請先向主辦確認",
+      "notes": "官網場次表寫 6–18 歲，注意事項寫 6–12 歲。每隊 6 人，請先確認年齡和集合地點。活動包含負重搬運及折返跑，請留意孩子的體力。",
+      "url": "https://www.ikea.com.tw/zh/store/nei-hu/christmas-fitness-challenge2026",
+      "source": "IKEA 台灣",
+      "image": "https://www.ikea.com.tw/dairyfarm/tw/outstandingImages/outstanding__zh_tw_1795058816.png",
+      "retail": true
+    },
+    {
       "id": "moc-0709177203e5713cfa3c",
       "feed": 2,
       "title": "山宛然劇團兒童布袋戲《鷂婆在哪裡？》",
@@ -1278,6 +1379,82 @@
       "image": "https://s3.resource.opentix.life/upload/program/1793259052655fQoi6NWH6c.png"
     },
     {
+      "feed": "shang",
+      "id": "shang-14595-c66602972e9a",
+      "city": "苗栗",
+      "venue": "尚順育樂天地 1F旋轉木馬前",
+      "address": "苗栗縣頭份市育樂街6-6號",
+      "title": "聖誕老人戰鬥陀螺挑戰賽",
+      "start": "2026-12-19",
+      "end": "2026-12-26",
+      "time": "14:00–16:00",
+      "range": false,
+      "sessions": [
+        {
+          "start": "2026-12-19",
+          "end": "2026-12-19",
+          "time": "14:00–16:00",
+          "range": false
+        },
+        {
+          "start": "2026-12-26",
+          "end": "2026-12-26",
+          "time": "14:00–16:00",
+          "range": false
+        }
+      ],
+      "price": "待確認",
+      "cost": "活動費用請洽主辦單位",
+      "age": "依主辦單位公告",
+      "setting": "室內",
+      "inferredSetting": true,
+      "category": "其他活動",
+      "description": "陀螺戰士集合！拿出你最強的陀螺，來挑戰聖誕老人吧！",
+      "notes": "請先向主辦單位確認報名、費用與參加資格。活動細節請看尚順官方 Facebook 最新公告。",
+      "url": "https://www.ss-plaza.com.tw/%e7%94%9c%e5%9c%88%e8%80%b6%e8%aa%95%e6%85%b6%e5%85%b8-2/",
+      "source": "尚順育樂世界",
+      "image": "https://www.ss-plaza.com.tw/wp-content/uploads/2026/11/%E7%94%9C%E5%9C%88%E8%80%B6%E8%AA%95%E6%85%B6%E5%85%B8FB-1200x900-1.jpg",
+      "references": [
+        "https://www.ss-plaza.com.tw/"
+      ],
+      "retail": true
+    },
+    {
+      "id": "taimall-2ae1964b6039ee96d8c2",
+      "feed": "taimall",
+      "title": "萌萌聖誕雪橇隊",
+      "city": "桃園",
+      "address": "桃園市蘆竹區南崁路一段112號",
+      "venue": "台茂購物中心・3F超值手作教室",
+      "start": "2026-12-19",
+      "end": "2026-12-19",
+      "range": false,
+      "time": "14:30–15:30",
+      "sessions": [
+        {
+          "start": "2026-12-19",
+          "end": "2026-12-19",
+          "range": false,
+          "time": "14:30–15:30"
+        }
+      ],
+      "price": "付費",
+      "cost": "材料費 390 元／人",
+      "setting": "室內",
+      "inferredSetting": true,
+      "category": "手作體驗",
+      "age": "5 歲以上",
+      "description": "和孩子一起製作「萌萌聖誕雪橇隊」，學習手捏黏土技巧及黏貼擺設技巧。",
+      "notes": "每位小朋友可由一位家長陪同。報名時間 即日起~12/15(二)23:00。未滿 10 人不開課。",
+      "source": "台茂購物中心",
+      "image": "https://www.taimall.com.tw/data/news/179438648027JDJ_0.jpg",
+      "url": "https://www.taimall.com.tw/news.php?act=view&no=528&cid=4",
+      "references": [
+        "https://www2.taimall.com.tw/TMEvent/EventContent.aspx?guid=9BC20596-F94E-4BCB-8DFA-1D09F4AACFD7"
+      ],
+      "retail": true
+    },
+    {
       "id": "moc-70c08655a753dcd5702a",
       "feed": 4,
       "title": "小王子歷險記",
@@ -1476,6 +1653,41 @@
       "image": "https://s3.resource.opentix.life/upload/program/1789453389579aVkygvfi1N.jpeg"
     },
     {
+      "id": "skm-958c59c90b62fd2e3f45",
+      "feed": "skm",
+      "title": "【遊戲愛樂園】聖誕交換禮物派對",
+      "city": "台北",
+      "venue": "新光三越台北天母店・遊戲愛樂園",
+      "address": "台北市士林區天母東路68號",
+      "start": "2026-12-25",
+      "end": "2026-12-25",
+      "time": "16:00",
+      "range": false,
+      "sessions": [
+        {
+          "start": "2026-12-25",
+          "end": "2026-12-25",
+          "time": "16:00",
+          "range": false
+        }
+      ],
+      "price": "待確認",
+      "cost": "活動費用請洽分店，入場優惠另計。",
+      "setting": "室內",
+      "inferredSetting": true,
+      "category": "其他活動",
+      "description": "帶孩子到遊戲愛樂園參加聖誕交換禮物派對。",
+      "notes": "12/24、12/25 穿著指定聖誕萌獸襪可免費入園。請先確認參加資格、禮物規格及派對費用。",
+      "age": "依主辦單位公告",
+      "url": "https://www.skm.com.tw/page/151/202612080049",
+      "source": "新光三越",
+      "image": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1208/c393a09d-e7b0-436b-b237-c52e48704325.jpg.webp",
+      "references": [
+        "https://www.skm.com.tw/branch/4/1151"
+      ],
+      "retail": true
+    },
+    {
       "id": "moc-23d7399b1b7975b8f15c",
       "feed": 4,
       "title": "白雪的奇幻邀請函",
@@ -1531,6 +1743,41 @@
       "image": "https://s3.resource.opentix.life/upload/program/1789641157124JSAmaVLMiR.png"
     },
     {
+      "id": "bigcity-d909b3bf-dd3c-43c3-a66f-818bb48483f2",
+      "feed": "bigcity",
+      "city": "新竹",
+      "title": "星際寶貝探索爬行賽 小寶組",
+      "venue": "遠東巨城購物中心 B1F多功能教室",
+      "address": "新竹市東區中央路229號",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "range": false,
+      "time": "14:00–17:00",
+      "sessions": [
+        {
+          "start": "2026-12-26",
+          "end": "2026-12-26",
+          "range": false,
+          "time": "14:00–17:00"
+        }
+      ],
+      "price": "付費",
+      "cost": "每人 NT$ 150",
+      "age": "2025/10/1 至 2026/2/28 出生",
+      "setting": "室內",
+      "inferredSetting": true,
+      "description": "小寶寶從起點爬向終點，挑戰限時爬行。親友可以在起點或終點加油，途中不能扶抱寶寶。",
+      "notes": "請先登入巨城會員報名，名額以官網為準。現場不受理報名或候補。依簡訊指定梯次報到，請帶寶寶健保卡或寶寶手冊。每位寶寶最多 6 位親友陪同。",
+      "category": "其他活動",
+      "url": "https://www.febigcity.com/bigcity/event/%E7%89%B9%E5%88%A5%E4%BC%81%E5%8A%83/d909b3bf-dd3c-43c3-a66f-818bb48483f2",
+      "source": "遠東巨城購物中心",
+      "references": [
+        "https://www.febigcity.com/bigcity/About/Traffic"
+      ],
+      "image": "https://bc-game.febigcity.com/official/ImgUpload/event/app-02_1795688579.jpg",
+      "retail": true
+    },
+    {
       "id": "moc-3b6be944f4a7852242ba",
       "feed": 4,
       "title": "銀河谷音劇團《屁屁偵探》南方島嶼的神秘遺跡",
@@ -1568,6 +1815,76 @@
       "image": "https://s3.resource.opentix.life/upload/program/1786526651295vsgYDdOUaY.jpeg"
     },
     {
+      "id": "skm-51d6f11196d1ea886b5f",
+      "feed": "skm",
+      "title": "小小故事偵探團-跟著Miss Kay一起，找出誰是「蛋糕小偷」",
+      "city": "台北",
+      "venue": "新光三越台北天母店",
+      "address": "台北市士林區天母東路68號",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "time": "14:00–15:00",
+      "range": false,
+      "sessions": [
+        {
+          "start": "2026-12-27",
+          "end": "2026-12-27",
+          "time": "14:00–15:00",
+          "range": false
+        }
+      ],
+      "price": "待確認",
+      "cost": "活動費用請洽分店，入場優惠另計。",
+      "setting": "室內",
+      "inferredSetting": true,
+      "category": "故事閱讀",
+      "description": "和 Miss Kay 聽英文繪本，從故事找線索，猜猜誰偷走了蛋糕，再一起玩著色遊戲。",
+      "notes": "請先向分店確認報名、樓層、費用及年齡限制。",
+      "age": "依主辦單位公告",
+      "url": "https://www.skm.com.tw/page/151/202611111001",
+      "source": "新光三越",
+      "image": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1118/e182598b-f58b-4e4b-9ae4-ce48b0079f05.jpg.webp",
+      "references": [
+        "https://www.skm.com.tw/branch/4/1151"
+      ],
+      "retail": true
+    },
+    {
+      "id": "bigcity-9d63577f-d34d-484b-b844-f5dc38bbb885",
+      "feed": "bigcity",
+      "city": "新竹",
+      "title": "星際寶貝探索搬運賽 大寶組",
+      "venue": "遠東巨城購物中心 B1F多功能教室",
+      "address": "新竹市東區中央路229號",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "range": false,
+      "time": "14:00–17:00",
+      "sessions": [
+        {
+          "start": "2026-12-27",
+          "end": "2026-12-27",
+          "range": false,
+          "time": "14:00–17:00"
+        }
+      ],
+      "price": "付費",
+      "cost": "每人 NT$ 150",
+      "age": "2024/12/1 至 2025/4/30 出生",
+      "setting": "室內",
+      "inferredSetting": true,
+      "description": "寶寶拿著指定物品，自己從起點走到終點。親友可以加油，途中不能伸手協助。",
+      "notes": "請先登入巨城會員報名，名額以官網為準。現場不受理報名或候補。依簡訊指定梯次報到，請帶寶寶健保卡或寶寶手冊。每位寶寶最多 6 位親友陪同。",
+      "category": "其他活動",
+      "url": "https://www.febigcity.com/bigcity/event/%E7%89%B9%E5%88%A5%E4%BC%81%E5%8A%83/9d63577f-d34d-484b-b844-f5dc38bbb885",
+      "source": "遠東巨城購物中心",
+      "references": [
+        "https://www.febigcity.com/bigcity/About/Traffic"
+      ],
+      "image": "https://bc-game.febigcity.com/official/ImgUpload/event/app-05_1795688866.jpg",
+      "retail": true
+    },
+    {
       "id": "moc-9b0a66d684a11b0b7428",
       "feed": 1,
       "title": "合唱．音樂劇—金牌指揮徐惠君與台北愛樂少年及兒童合唱團音樂會",
@@ -1597,6 +1914,76 @@
       "url": "https://www.opentix.life/program/2108044209413971969",
       "source": "OPENTIX 兩廳院文化生活",
       "image": "https://s3.resource.opentix.life/upload/program/1793786754559kt1TFAhvfq.jpeg"
+    },
+    {
+      "id": "taimall-f4af5bc32366cdd0a797",
+      "feed": "taimall",
+      "title": "碰碰狐&鯊魚寶寶見面會",
+      "city": "桃園",
+      "address": "桃園市蘆竹區南崁路一段112號",
+      "venue": "台茂購物中心・台茂公園 圓形廣場",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "range": false,
+      "time": "15:00–15:30",
+      "sessions": [
+        {
+          "start": "2027-01-01",
+          "end": "2027-01-01",
+          "range": false,
+          "time": "15:00–15:30"
+        }
+      ],
+      "price": "免費",
+      "cost": "近距離觀賞區免費預約入場。合拍需另購指定商品滿 799 元。",
+      "setting": "戶外",
+      "inferredSetting": true,
+      "category": "劇場表演",
+      "age": "依主辦單位公告",
+      "description": "和孩子到台茂公園 圓形廣場參加「碰碰狐&鯊魚寶寶見面會」，一起欣賞舞台演出。",
+      "notes": "預約時間 即日起~12/31(四) (或額滿為止)。每人都須報名，含嬰幼兒。觀賞區席地而坐，禁止推車入場。請在開演前 5 分鐘完成報到。遇雨取消。",
+      "source": "台茂購物中心",
+      "image": "https://www.taimall.com.tw/data/news/1796353008G2SFV_0.jpg",
+      "url": "https://www.taimall.com.tw/news.php?act=view&no=558&cid=4",
+      "references": [
+        "https://www2.taimall.com.tw/TMEvent/EventParkingFree.aspx?guid=9668BFD9-F252-43ED-9B56-34704CDE78BE"
+      ],
+      "retail": true
+    },
+    {
+      "id": "taimall-fb946013be91b7b3a4bb",
+      "feed": "taimall",
+      "title": "波力安寶見面會",
+      "city": "桃園",
+      "address": "桃園市蘆竹區南崁路一段112號",
+      "venue": "台茂購物中心・台茂公園 圓形廣場",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "range": false,
+      "time": "15:00–15:30",
+      "sessions": [
+        {
+          "start": "2027-01-02",
+          "end": "2027-01-02",
+          "range": false,
+          "time": "15:00–15:30"
+        }
+      ],
+      "price": "免費",
+      "cost": "近距離觀賞區免費預約入場。",
+      "setting": "戶外",
+      "inferredSetting": true,
+      "category": "劇場表演",
+      "age": "依主辦單位公告",
+      "description": "和孩子到台茂公園 圓形廣場參加「波力安寶見面會」，一起欣賞舞台演出。",
+      "notes": "合拍券限兒童卡會員，須出示台茂 App 查驗資格。預約時間 即日起~12/31(四) (或額滿為止)。每人都須報名，含嬰幼兒。觀賞區席地而坐，禁止推車入場。請在開演前 5 分鐘完成報到。遇雨取消。",
+      "source": "台茂購物中心",
+      "image": "https://www.taimall.com.tw/data/news/1796370327CC13E_0.jpg",
+      "url": "https://www.taimall.com.tw/news.php?act=view&no=573&cid=4",
+      "references": [
+        "https://www2.taimall.com.tw/TMEvent/EventParkingFree.aspx?guid=BBEB147F-630E-4F3B-9A13-589DD6103418"
+      ],
+      "retail": true
     },
     {
       "id": "moc-a182b0d1052961865eab",

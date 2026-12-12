@@ -103,6 +103,16 @@ test('city, fee, setting, category and saved controls compose', () => {
   assert.deepEqual(select({ view: 'saved', setting: '室內' }), [story]);
 });
 
+test('mall listings keep their original activity type and locality', () => {
+  const mall = {...story, venue:'遠東SOGO百貨新竹店演藝廳', city:'新竹', locality:'新竹市東區'};
+  const event = {...story, venue:'尚順育樂天地', city:'苗栗', retail:true};
+  const list = [story, mall, event];
+  assert.deepEqual(filterBase(list, {category:'百貨賣場', q:''}), [mall, event]);
+  assert.deepEqual(filterBase(list, {category:'百貨賣場', locality:'新竹市東區', q:''}), [mall]);
+  assert.deepEqual(filterBase(list, {category:'劇場表演', q:'大賣場 SOGO'}), [mall]);
+  assert.deepEqual(filterBase(list, {q:'百貨公司 苗栗'}), [event]);
+});
+
 test('sorting retains all matches and uses the selected slot for chronological order', () => {
   const list = all.map(e => ({ ...e, slot: matchingSlot(e, [sunday, monday]) }));
   const sorted = mode => sortResults([...list], mode, day).map(e => e.id);

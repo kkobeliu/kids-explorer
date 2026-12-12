@@ -1,4 +1,4 @@
-"""Build a static, Taiwan-local snapshot of upcoming family events from iCulture."""
+"""Build a Taiwan-local snapshot from cultural, zoo and retail event calendars."""
 import hashlib
 import html
 import json
@@ -16,6 +16,17 @@ from zoneinfo import ZoneInfo
 
 from opentix import fetch_details
 from outdoors import zoo_events
+from dept import dept_events
+from malls import mall_events
+from shang import shang_events
+from shopping import shopping_events
+from stores import store_events
+from validate import check_row
+
+RETAIL_FEEDS = {
+    "bigcity": dept_events, "taimall": mall_events, "shang": shang_events,
+    "skm": shopping_events, "ikea": store_events,
+}
 
 OUTPUT = Path(__file__).resolve().parents[1] / "site" / "data" / "events.json"
 TZ = ZoneInfo("Asia/Taipei")
@@ -323,6 +334,24 @@ def build(groups, details):
     return events
 
 
+def retail_events(name, loader, now):
+    """Isolate failures in an individual retailer's publication format."""
+    try:
+        rows = loader(now)
+        if rows is None:
+            return None
+        for row in rows:
+            check_row(row, scheduled=True)
+            if row["feed"] != name or city_of(row["address"]) != row["city"]:
+                raise ValueError("inconsistent source or address")
+            row["retail"] = True
+        print(f"{name}: {len(rows)} retail events")
+        return rows
+    except (OSError, HTTPException, LookupError, ValueError, TypeError, AttributeError) as exc:
+        print(f"{name} unavailable: {exc}", file=sys.stderr)
+        return None
+
+
 def refresh(output=OUTPUT):
     now = datetime.now(TZ).replace(microsecond=0)
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -332,18 +361,20 @@ def refresh(output=OUTPUT):
     if not groups:
         raise SystemExit("No valid events returned. Keeping the last snapshot.")
     links = sorted({group["link"] for group in groups.values() if group["link"]})
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        zoo_future = pool.submit(zoo_events, now)
+    with ThreadPoolExecutor(max_workers=6) as sources, ThreadPoolExecutor(max_workers=3) as pool:
+        zoo_future = sources.submit(zoo_events, now)
+        retail = {name: sources.submit(retail_events, name, fn, now) for name, fn in RETAIL_FEEDS.items()}
         details = dict(zip(links, pool.map(fetch_details, links)))
         lookups = sorted({key[0] for key, g in groups.items()
                           if not g["link"] and (not g["image"] or not g["description"])})
         details.update(zip(lookups, pool.map(detail_for, lookups)))
     events = build(groups, details)
-    zoo = zoo_future.result()
-    if zoo is None:
-        missing.append("zoo")
-    else:
-        events.extend(zoo)
+    for source, future in {"zoo": zoo_future, **retail}.items():
+        rows = future.result()
+        if rows is None:
+            missing.append(source)
+        else:
+            events.extend(rows)
     if missing and output.exists():
         # Preserve still-current rows from unavailable feeds until the next run.
         known = {e["id"] for e in events}

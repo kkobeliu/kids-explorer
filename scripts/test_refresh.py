@@ -25,6 +25,18 @@ def row(*shows):
 class TestRefresh(unittest.TestCase):
     def setUp(self):
         self.now = datetime(2027, 1, 1, 14, tzinfo=refresh.TZ)
+        feeds = patch.dict(refresh.RETAIL_FEEDS, {}, clear=True)
+        feeds.start()
+        self.addCleanup(feeds.stop)
+
+    def test_retail_source_failures_do_not_drop_other_feeds(self):
+        self.assertIsNone(refresh.retail_events("test", lambda now: [{}], self.now))
+        self.assertIsNone(refresh.retail_events("test", lambda now: None, self.now))
+        self.assertEqual(refresh.retail_events("test", lambda now: [], self.now), [])
+        event, = refresh.build(refresh.collect({4:[row(show())]}, self.now), {})
+        event["feed"] = "test"
+        item, = refresh.retail_events("test", lambda now:[event], self.now)
+        self.assertTrue(item["retail"])
 
     def test_geography(self):
         for address, city in (("100 臺北市", "台北"), ("台中市", "台中"), ("新竹市", "新竹"),

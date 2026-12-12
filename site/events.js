@@ -49,6 +49,7 @@ export function matchingSlot(event, [start, end]) {
 }
 
 const normalize = text => text.normalize('NFKC').toLowerCase().replaceAll('臺', '台');
+export const isRetail = e => e.retail === true || /百貨|購物中心|大賣場|三井|新光三越|IKEA|SOGO|LaLaport|Outlet/i.test(e.venue);
 export function filterBase(events, f, saved) {
   const terms = normalize(f.q).trim().split(/\s+/).filter(Boolean);
   return events.filter(event => {
@@ -56,12 +57,17 @@ export function filterBase(events, f, saved) {
     if (f.city && event.city !== f.city) return false;
     if (f.locality && event.locality !== f.locality) return false;
     if (f.price && event.price !== f.price) return false;
-    if (f.category && (f.category === '常設景點' ? !!event.sessions : event.category !== f.category)) return false;
+    if (f.category === '百貨賣場') {
+      if (!isRetail(event)) return false;
+    } else if (f.category === '常設景點') {
+      if (event.sessions) return false;
+    } else if (f.category && event.category !== f.category) return false;
     if (f.setting && event.setting !== f.setting &&
         !(event.setting === '室內外' && ['室內', '戶外'].includes(f.setting))) return false;
     if (!terms.length) return true;
     const search = normalize([event.title, event.city, event.venue, event.address, event.description, event.notes, event.cost,
-      event.category, event.setting, event.price, event.age, event.sessions ? '' : '常設景點'].join(' '));
+      event.category, event.setting, event.price, event.age, event.source, event.sessions ? '' : '常設景點',
+      isRetail(event) ? '百貨賣場 百貨公司 購物中心 大賣場 商場' : ''].join(' '));
     return terms.every(term => search.includes(term));
   });
 }
@@ -72,7 +78,7 @@ export function officialPhoto(e, catalog = {}) {
   const src = e.image || '';
   const ticket = src.startsWith('https://s3.resource.opentix.life/upload/program/');
   const culture = src.startsWith('https://cloud.culture.tw/e_new_upload/');
-  if (ticket || culture) {
+  if (ticket || culture || (e.retail && src.startsWith('https://'))) {
     const label = ticket ? '節目海報' : '官方宣傳圖';
     return {src, label, alt:e.title + '・' + label, page:e.url, credit:e.source};
   }
@@ -96,7 +102,9 @@ export function sortResults(list, sort, today) {
   const result = [];
   const selected = new Set();
   // Diverse starting points for families. Within a group prefer distinct cities and topics.
-  const pattern = [range, show, place, place, range, show, show, place, range];
+  const pattern = list.length && list.every(isRetail)
+    ? [show, show, show, range, place, show]
+    : [range, show, place, place, range, show, show, place, range];
   while (result.length < list.length) {
     const group = pattern[result.length % pattern.length];
     const available = group.length ? group : [show, range, place].find(x => x.length);
