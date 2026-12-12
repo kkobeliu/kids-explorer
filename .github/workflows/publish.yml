@@ -13,8 +13,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: kids-explorer-pages
@@ -33,6 +31,16 @@ jobs:
           python-version: '3.12'
       - name: Test activity conversion
         run: python -m unittest discover -s scripts
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Test dates and filters
+        run: node --test tests/events.test.mjs
+      - uses: actions/cache@v4
+        with:
+          path: site/data/events.json
+          key: kids-events-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: kids-events-
       - name: Collect upcoming activities
         run: python scripts/refresh.py
       - name: Validate public files
@@ -42,6 +50,9 @@ jobs:
           path: site
   deploy:
     needs: refresh
+    permissions:
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

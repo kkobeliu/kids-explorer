@@ -1,0 +1,102 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  addDays, cities, dateLabel, dateSpan, dateTimeTW,
+  filterBase, matchingSlot, sortResults, upcoming,
+} from '../site/events.js';
+
+const day = '2026-12-12'; // Saturday in Taiwan
+const sunday = addDays(day, 1);
+const monday = addDays(day, 2);
+const session = (start, time, end = start) => ({ start, end, time, range: start !== end });
+const morning = session(day, '09:00–10:30');
+const afternoon = session(day, '15:00–16:30');
+const encore = session(monday, '13:00–14:30');
+const story = {
+  id: 'story', city: '台北', title: '童話劇', venue: '臺北市圖書館', category: '劇場表演',
+  setting: '室內', price: '免費', notes: '須報名', sessions: [morning, afternoon, encore],
+};
+const exhibition = {
+  id: 'exhibition', city: '桃園', title: 'DIY 工藝展', category: '親子展覽',
+  setting: '室內外', price: '付費', notes: '週一休館', days: [0, 2, 3, 4, 5, 6],
+  sessions: [session(day, '09:00–16:00', addDays(day, 10))],
+};
+const park = {
+  id: 'park', city: '新竹', title: '自然公園', category: '自然探索',
+  setting: '戶外', price: '免費', notes: '週末開放', days: [6, 0],
+};
+const all = [park, exhibition, story];
+
+test('Taipei midnight and calendar labels are independent of the device timezone', () => {
+  assert.equal(dateTimeTW(Date.parse('2026-12-31T15:59:59Z')), '2026-12-31T23:59');
+  assert.equal(dateTimeTW(Date.parse('2026-12-31T16:00:00Z')), '2027-01-01T00:00');
+  assert.equal(dateLabel(day), '12/12（六）');
+  assert.equal(addDays('2028-02-28', 1), '2028-02-29');
+});
+
+test('period shortcuts use the Monday–Sunday week and never offer yesterday', () => {
+  assert.deepEqual(dateSpan('本週末', day), [day, sunday]);
+  assert.deepEqual(dateSpan('本週末', sunday), [sunday, sunday]);
+  assert.deepEqual(dateSpan('下週末', sunday), ['2026-12-19', '2026-12-20']);
+  assert.deepEqual(dateSpan('本週末', monday), ['2026-12-19', '2026-12-20']);
+  assert.deepEqual(dateSpan('近 7 天', '2026-12-31'), ['2026-12-31', '2027-01-06']);
+  assert.deepEqual(dateSpan('明天', '2026-12-31'), ['2027-01-01', '2027-01-01']);
+  assert.deepEqual(dateSpan(monday, day), [monday, monday]);
+  assert.deepEqual(dateSpan('', day), []);
+});
+
+test('ending time removes only the completed session and updates the next start', () => {
+  assert.equal(upcoming([story], day + 'T10:29')[0].time, morning.time);
+  const [next] = upcoming([story], day + 'T10:30');
+  assert.deepEqual(next.sessions, [afternoon, encore]);
+  assert.equal(next.time, afternoon.time);
+  assert.equal(next.end, monday);
+  assert.equal(upcoming([story], day + 'T16:31')[0].start, monday);
+  assert.deepEqual(upcoming([story, park], monday + 'T14:30'), [park]);
+  assert.equal(story.sessions.length, 3);
+});
+
+test('ongoing periods survive nightly closure and unknown times expire after the day', () => {
+  const pending = { sessions: [session(day, '時段待確認')] };
+  assert.equal(upcoming([pending, exhibition], day + 'T23:59').length, 2);
+  assert.equal(upcoming([pending, exhibition], sunday + 'T00:00').length, 1);
+  assert.equal(upcoming([exhibition], '2026-12-22T16:00').length, 0);
+});
+
+test('exact dates skip gaps between sessions, and respect days open on exhibits and venues', () => {
+  assert.equal(matchingSlot(story, [sunday, sunday]), null);
+  assert.equal(matchingSlot(story, [sunday, monday]), encore);
+  assert.equal(matchingSlot(exhibition, [monday, monday]), null);
+  assert.equal(matchingSlot(exhibition, [monday, addDays(monday, 1)]), exhibition.sessions[0]);
+  assert.equal(matchingSlot(exhibition, ['2026-12-23', '2026-12-25']), null);
+  assert.equal(matchingSlot(park, [monday, monday]), null);
+  assert.equal(matchingSlot(park, [sunday, monday]), park);
+  assert.equal(matchingSlot(park, []), park);
+});
+
+test('search combines terms across fields and normalizes Taiwanese spelling and full-width Latin', () => {
+  assert.deepEqual(cities.slice(1), ['台北', '桃園', '新竹', '苗栗', '台中']);
+  assert.deepEqual(filterBase(all, { q: ' 台北市  童話 ' }), [story]);
+  assert.deepEqual(filterBase(all, { q: '臺北 免費' }), [story]);
+  assert.deepEqual(filterBase(all, { q: 'ｄＩｙ  桃園' }), [exhibition]);
+  assert.deepEqual(filterBase(all, { q: '親子展覽 新竹' }), []);
+});
+
+test('city, fee, setting, category and saved controls compose', () => {
+  const select = f => filterBase(all, { q: '', ...f }, new Set(['story', 'park']));
+  assert.deepEqual(select({ city: '新竹', price: '免費', setting: '戶外' }), [park]);
+  assert.deepEqual(select({ city: '桃園', price: '免費' }), []);
+  assert.deepEqual(select({ setting: '戶外' }), [park, exhibition]);
+  assert.deepEqual(select({ setting: '室內' }), [exhibition, story]);
+  assert.deepEqual(select({ category: '常設景點' }), [park]);
+  assert.deepEqual(select({ view: 'saved', setting: '室內' }), [story]);
+});
+
+test('sorting retains all matches and uses the selected slot for chronological order', () => {
+  const list = all.map(e => ({ ...e, slot: matchingSlot(e, [sunday, monday]) }));
+  const sorted = mode => sortResults([...list], mode, day).map(e => e.id);
+  assert.deepEqual(sorted('日期由近到遠'), ['exhibition', 'story', 'park']);
+  assert.deepEqual(sorted('免費優先').slice(0, 2).sort(), ['park', 'story']);
+  assert.deepEqual(sorted('推薦排序').sort(), ['exhibition', 'park', 'story']);
+  assert.deepEqual(sortResults([], '推薦排序', day), []);
+});
