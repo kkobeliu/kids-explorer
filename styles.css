@@ -83,12 +83,24 @@ h1{isolation:isolate}
 #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}
 .card{border-radius:21px;background:#fff;box-shadow:0 3px 11px #4b452710,0 0 0 1px #293d1e0d;position:relative;transition:box-shadow .25s,transform .25s;overflow:hidden}
 .media,.detail-art{position:relative;aspect-ratio:1.87;overflow:hidden;isolation:isolate;background:#ecf1e3}
-.art{display:grid;place-items:center;position:absolute;inset:0;overflow:hidden;z-index:-1}
-.sheet{position:absolute;top:50%;left:50%;width:102%;aspect-ratio:1.5;transform:translate(-50%,-50%);background-size:300% 300%;background-repeat:no-repeat;transition:width .35s}
-.media .art[data-art="17"] .sheet,.media .art[data-art="19"] .sheet{top:59%}
-.sheet-0{background-image:url(./assets/outings.webp)}
-.sheet-1{background-image:url(./assets/stage.webp)}
-.sheet-2{background-image:url(./assets/zoo.webp)}
+.art,.no-photo{display:grid;place-items:center;position:absolute;inset:0;overflow:hidden}
+.no-photo{color:var(--forest);background-color:#ffedbb;background-image:radial-gradient(#f0c87d 1px,transparent 1px);background-size:16px 16px;align-content:center;gap:7px;padding:16%;text-align:center}
+.no-photo b{font:900 25px Rounded,sans-serif}
+.no-photo span{font-weight:600;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.art{opacity:0;background:#edf2eb}
+.art.loaded{opacity:1}
+.art.loaded+.no-photo{display:none}
+.art img{display:block;position:absolute;width:100%;height:100%;object-fit:cover}
+.art .backdrop{filter:blur(18px) saturate(.8) brightness(.86);transform:scale(1.22);opacity:.85}
+.poster .primary{object-fit:contain;filter:drop-shadow(0 3px 8px #15241c30)}
+.credit{position:absolute;left:12px;bottom:11px;max-width:calc(100% - 24px);padding:3px 8px;border-radius:7px;background:#14231eb8;font-size:12px;color:white;line-height:1.6}
+a.credit .icon{width:14px;height:14px}
+a.credit:hover{background:#102920}
+.detail-art:has(.poster){aspect-ratio:1.52}
+.detail-art .poster .primary{padding-block:6px 38px}
+.detail-art .credit{bottom:8px}
+.detail-art .art:not(.poster) .primary{object-fit:cover}
+.detail-art .art:not(.poster){background:#edf4ec}
 .badge,.heart,.dismiss{position:absolute;top:14px;display:grid;place-items:center;box-shadow:0 2px 6px #18201519}
 .badge{left:15px;border-radius:20px;padding:5px 14px;font-size:14px;color:#fff;font-weight:750;line-height:1.45}
 .free{background:#157c54}
@@ -116,7 +128,6 @@ h1{isolation:isolate}
 .body p small{white-space:nowrap;font-size:12px;background:#f0f5ee;border-radius:6px;padding:2px 5px}
 @media(hover:hover){
   .card:hover{transform:translateY(-3px);box-shadow:0 7px 24px #24442d1a,0 0 0 1px #1e493714}
-  .card:hover .sheet{width:106%}
   .card:hover .open-card{color:var(--green)}
 }
 #more{gap:10px;margin:38px auto 0;padding:12px 28px;border:1px solid #93bba4;color:var(--green);background:#fff;border-radius:35px;font-weight:650}
@@ -130,7 +141,6 @@ footer .container{padding:32px 0}
 footer button{gap:6px}
 
 .media{isolation:auto}
-.media .art{z-index:auto}
 #calendar{max-width:800px;background:white;margin:24px auto 0;padding:18px 26px;border-radius:20px;border:1px solid var(--edge)}
 .cal-bar{justify-content:center;gap:20px;position:relative;margin:0 0 12px}
 .cal-bar button{font-size:15px;justify-content:center;width:37px;height:37px;border:1px solid var(--edge);border-radius:15px}
@@ -150,9 +160,7 @@ body[data-view=calendar] #results,body[data-view=saved] #results{min-height:73vh
 body:has(dialog[open]){overflow:hidden}
 dialog{position:fixed;padding:0;max-width:min(600px,94%);width:100%;max-height:90dvh;border:0;border-radius:24px;background:white;box-shadow:0 22px 65px #0a210f38;color:var(--text);overscroll-behavior:contain}
 dialog::backdrop{background:#0f251ea1;backdrop-filter:blur(3px)}
-.detail-art{aspect-ratio:2.45}
-.detail-art .art[data-art="17"] .sheet,.detail-art .art[data-art="19"] .sheet{top:68%}
-.detail-art small{position:absolute;left:18px;bottom:12px;border-radius:6px;font-size:12px;padding:3px 9px;color:white;background:#1b251dbc}
+.detail-art{aspect-ratio:1.78}
 .dismiss{z-index:3;right:18px;top:16px}
 .detail-art .heart{right:66px;top:16px}
 .dismiss:hover{background:#eee}
@@ -295,7 +303,7 @@ details>div{padding:4px 0;font-size:14px}
   .actions{padding-inline:16px}
   .actions a,.actions button{padding:11px 16px}
   dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:22px 22px 0 0;max-height:92dvh}
-  .detail-art{aspect-ratio:2.15}
+  .detail-art{aspect-ratio:1.52}
   .details{padding:18px 20px}
   .details h2{font-size:21px}
   .fact{grid-template-columns:67px 1fr;font-size:15px}

@@ -66,34 +66,21 @@ export function filterBase(events, f, saved) {
   });
 }
 
-const topics = {
-  '手作體驗': 14, '親子展覽': 6, '自然探索': 1, '科學探索': 8, '劇場表演': 15,
-  '故事閱讀': 4, '戶外遊玩': 9, '其他活動': 14
-};
-const placeArt = {
-  'nmns-dinosaurs': 5, 'daxi-play': 10, 'taipei-zoo': 19, 'zhudong-park': 9,
-  'hakka-kids': 4, 'taoyuan-books': 17, 'hsinchu-glass': 6, 'taipei-wheel': 16,
-  'sanyi-wood': 10, 'taichung-art': 6
-};
-export function artwork(event) {
-  if (placeArt[event.id]) return placeArt[event.id];
-  const t = event.title;
-  if (event.feed === 'zoo') {
-    const animal = ['無尾熊','大貓熊','蜂虎','食蟻獸','紅鶴','越南鷴'].findIndex(name => t.includes(name));
-    return animal < 0 ? 26 : 20 + animal;
+// Only show media attached to this exact listing, or an explicitly verified
+// venue/species record. The program ID, not a title keyword, selects a poster.
+export function officialPhoto(e, catalog = {}) {
+  const src = e.image || '';
+  const ticket = src.startsWith('https://s3.resource.opentix.life/upload/program/');
+  const culture = src.startsWith('https://cloud.culture.tw/e_new_upload/');
+  if (ticket || culture) {
+    const label = ticket ? '節目海報' : '官方宣傳圖';
+    return {src, label, alt:e.title + '・' + label, page:e.url, credit:e.source};
   }
-  if (/陶藝|陶光|陶器/.test(t)) return 2;
-  if (/木箱鼓|打擊樂|爵士鼓/.test(t)) return 18;
-  if (/寫生|美勞|繪畫|拼貼/.test(t)) return 14;
-  if (/布袋戲|掌中/.test(t)) return 13;
-  if (/故事樹|故事時間|說故事/.test(t)) return 17;
-  if (/玩偶|戲偶|偶戲|魔幻森林|動物樂園/.test(t)) return 3;
-  if (/音樂劇|歌舞劇|親子劇/.test(t)) return 12;
-  if (/交響|樂團|大提琴|音樂會|室內樂/.test(t)) return 11;
-  if (/恐龍/.test(t)) return 5;
-  if (/自然|森林|昆蟲/.test(t)) return 1;
-  if (/繪本|繪說/.test(t)) return 4;
-  return topics[event.category] ?? 6;
+  if (e.feed === 'zoo') {
+    const match = Object.entries(catalog.animals ?? {}).find(([species]) => e.title.includes(species));
+    if (match) return match[1];
+  }
+  return catalog.events?.[e.id] ?? null;
 }
 
 // Interleave the nearest performances, ongoing experiences and year-round venues.
@@ -116,7 +103,9 @@ export function sortResults(list, sort, today) {
     const last = result.slice(-2);
     const score = e => {
       let value = last.some(x => x.city === e.city) ? -2 : 0;
-      if (last.some(x => artwork(x) === artwork(e))) value -= 6;
+      if (e.photo && last.some(x => x.photo?.src === e.photo.src)) value -= 6;
+      if (!e.photo) value -= 4;
+      if (last.some(x => x.category === e.category)) value -= 1;
       if (!selected.has(e.city)) value += 1;
       if (e.setting === '待確認') value -= 1;
       if (e.setting === '戶外' && result.length === 2) value += 4;

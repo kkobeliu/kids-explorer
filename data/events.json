@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T23:48:19+08:00",
+  "updatedAt": "2026-12-13T00:09:28+08:00",
   "unavailableFeeds": [],
   "events": [
     {
@@ -31,7 +31,7 @@
       "notes": "週一通常休館，遇國定假日或補假請查開館公告。",
       "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=65eaa9c931bef923aa07d72e",
       "source": "文化部 iCulture",
-      "image": "",
+      "image": "https://cloud.culture.tw/e_new_upload/cms/image/A0/B0/C0/D8/E141/F39/2ee62220-83d2-488c-b5d7-4e4093164674.jpg",
       "days": [
         0,
         2,
@@ -1436,7 +1436,7 @@
       "notes": "展期內可能有休館日，出發前請確認開館時間。",
       "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b166cc3647a94570fc7aefb",
       "source": "文化部 iCulture",
-      "image": ""
+      "image": "https://cloud.culture.tw/e_new_upload/signinImage/2026-12-07/7f6ff24f-a82f-4639-8c95-d35a076d8923/%E7%BE%8A%E7%BE%8A%E5%BE%97%E6%84%8F-_1024X768.jpg"
     },
     {
       "id": "moc-e4d65c55f4837c2b8d0d",
@@ -2062,7 +2062,7 @@
       "notes": "請先確認報名方式與名額。",
       "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b0fda1626b3245efc7538e7",
       "source": "文化部 iCulture",
-      "image": ""
+      "image": "https://cloud.culture.tw/e_new_upload/task/fc1e365a-7802-4360-a4ef-3b7caf3856db/dd890e69c44a479cf2aa3561392e3b2c8341424d4c50a5318ae8daa10f09955629a08a1b41a9f93e7654b6c9649d066c6d1ac59447f8144acf173fd2fcc21d70/87571a0c35aa2b63a3c19cc9691d5494d23d547b.JPG"
     },
     {
       "id": "moc-828f3573df1e83a34932",

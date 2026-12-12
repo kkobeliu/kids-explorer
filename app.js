@@ -1,6 +1,6 @@
 import { icon } from './icons.js';
-import { cities, dateTimeTW, upcoming, dateSpan, matchingSlot, filterBase, sortResults, artwork,
-         dateLabel, shortDay, addDays, weekday, dayNumber, dayKey, parseDay } from './events.js?v=2';
+import { cities, dateTimeTW, upcoming, dateSpan, matchingSlot, filterBase, sortResults, officialPhoto,
+         dateLabel, shortDay, addDays, weekday, dayNumber, dayKey, parseDay } from './events.js?v=3';
 import { withLocation } from './locations.js';
 
 const $ = selector => document.querySelector(selector);
@@ -86,10 +86,41 @@ function showMonth(base) {
   }
   cal.innerHTML = html + '</div><p>數量包含展期與常設景點，實際開放日請看主辦單位公告。</p>';
 }
-function picture(e) {
-  const n = artwork(e) - 1;
-  return `<div aria-hidden="true" class="art" data-art="${n+1}"><div class="sheet sheet-${Math.floor(n/9)}" style="background-position:${n%3*50}% ${Math.floor(n%9/3)*50}%"></div></div>`;
+function picture(e, detail = false) {
+  const photo = e.photo;
+  const fallback = `<div class="no-photo"><b>${esc(e.category)}</b><span>${esc(e.venue)}</span></div>`;
+  if (!photo) return fallback;
+  const poster = /海報|宣傳/.test(photo.label);
+  const source = detail ? `<a class="credit" href="${safeUrl(photo.page)}" target="_blank" rel="noopener noreferrer">${esc(photo.label)} · ${esc(photo.credit)} ${icon('external')}</a>` :
+    `<span class="credit">${esc(photo.label)}</span>`;
+  return `<div class="art${poster ? ' poster' : ''}">
+    <img class="primary" src="${safeUrl(photo.src)}" alt="${esc(photo.alt)}" loading="${detail ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer">
+    ${source}</div>${fallback}`;
 }
+// A missing or retired photo must never turn into a misleading substitute.
+document.addEventListener('error', event => {
+  const img = event.target;
+  if (img.matches?.('.art .primary')) img.closest('.art').remove();
+}, true);
+document.addEventListener('load', event => {
+  const img = event.target;
+  if (!img.matches?.('.art .primary')) return;
+  const art = img.parentElement;
+  if (!art) return;
+  if (img.naturalWidth < 64 || img.naturalHeight < 48) {
+    art.remove();
+    return;
+  }
+  if (art.classList.contains('poster') || img.naturalWidth < img.naturalHeight) {
+    art.classList.add('poster');
+    const backdrop = img.cloneNode(false);
+    backdrop.className = 'backdrop';
+    backdrop.alt = '';
+    backdrop.setAttribute('aria-hidden','true');
+    art.prepend(backdrop);
+  }
+  art.classList.add('loaded');
+}, true);
 function heart(e) {
   const active = saved.has(e.id);
   return `<button type="button" data-save="${esc(e.id)}" class="heart" aria-label="${active ? '取消收藏' : '收藏'}${esc(e.title)}" aria-pressed="${active}">${icon('heart')}</button>`;
@@ -232,7 +263,7 @@ function showDetails(e) {
     (e.sessions.length > 1 ? `<details><summary>查看全部 ${e.sessions.length} 個場次</summary>${e.sessions.map(s=>`<div>${description(s)}</div>`).join('')}</details>` : '') :
       esc(days) + '　' + esc(e.time);
   const row = (glyph,label,html) => `<div class="fact"><dt>${icon(glyph)}${label}</dt><dd>${html}</dd></div>`;
-  showPanel(`<div class="detail-art">${picture(e)}${heart(e)}<small>活動示意圖</small></div>
+  showPanel(`<div class="detail-art">${picture(e,true)}${heart(e)}</div>
     <div class="details">
     <div class="context">${esc(e.locality)}　·　${esc(e.category)}${!e.sessions ? '　·　常設景點' : ''}</div>
     <h2 id="dialog-title">${esc(e.title)}</h2>
@@ -259,7 +290,8 @@ function about() {
     <p>限期活動取自文化部 iCulture 藝文活動開放資料與臺北市立動物園公告。另參考 OPENTIX 兩廳院文化生活等官方頁面，補充票價及入場資訊。常設景點由本站依場館公告整理，開放時間以平日排程為準。</p>
     <h3>出門前再確認</h3>
     <p>日期篩選包含有明確場次的活動及展期內可能開放的場館。票價、可預約名額、休館或停辦資訊請以各活動的官方連結為準。場地推估會在活動內頁標示。</p>
-    <p>本站圖片為 AI 生成的主題示意圖。收藏只存在目前的瀏覽器，清除網站資料也會清除收藏。</p>
+    <p>活動圖片取自主辦單位、OPENTIX、文化部與各地場館的公開頁面。點選圖片下方的來源可核對原始資訊。場館或動物照片僅供認識地點與主題，並非當次活動紀錄。若沒有合適圖片，會顯示場館名稱。首頁插畫由 AI 生成。</p>
+    <p>收藏只存在目前的瀏覽器，清除網站資料也會清除收藏。</p>
     </div>`);
 }
 function closeMenus(focus=false) {
@@ -304,8 +336,8 @@ function route() {
 async function share() {
   const e = events.find(e=>e.id === selectedId);
   if (!e) return;
-  const url = new URL(location.href);
-  url.searchParams.delete('area');
+  const url = new URL(location.hostname.endsWith('.github.io')
+    ? 'https://kids-dayout-tw.vercel.app/' : location.pathname, location.origin);
   url.hash = 'event=' + e.id;
   try {
     if (navigator.share) await navigator.share({title:e.title,url:url.href});
@@ -403,7 +435,9 @@ async function fetchJSON(path) {
   return res.json();
 }
 async function loadData() {
-  const [timed, places] = await Promise.allSettled([fetchJSON('./data/events.json'), fetchJSON('./data/places.json')]);
+  const [timed, places, photos] = await Promise.allSettled([
+    fetchJSON('./data/events.json'), fetchJSON('./data/places.json'), fetchJSON('./data/photos.json')
+  ]);
   const snapshot = timed.value;
   let guides = places.value || [];
   const live = snapshot?.events || [];
@@ -416,7 +450,7 @@ async function loadData() {
       guides = guides.filter(g => g !== guide);
     }
   }
-  all = [...live, ...guides].map(withLocation);
+  all = [...live, ...guides].map(e => ({...withLocation(e), photo:officialPhoto(e, photos.value)}));
   updated = snapshot?.updatedAt || '';
   failed = snapshot?.unavailableFeeds || [];
   if (!places.value) failed.push('places');
