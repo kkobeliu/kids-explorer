@@ -331,3 +331,19 @@ details>div{padding:4px 0;font-size:14px}
   .actions{gap:9px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#districts{display:flex;flex-wrap:wrap;gap:7px 8px;padding:15px 0;border-bottom:1px solid var(--edge)}
+#districts button{font-size:14px;color:#526559;font-weight:550;padding:7px 12px;border-radius:10px}
+#districts button:hover{background:#eef7ed}
+#districts button[aria-pressed=true]{color:var(--deep);background:#def2e4;font-weight:700}
+.map-link{position:relative;display:block;width:fit-content;max-width:calc(100% - 26px);margin:1px 0 0 26px;padding:2px 0;z-index:2;font-size:14px;color:#237454;line-height:1.55;overflow-wrap:anywhere}
+.map-link .icon{width:14px;height:14px;vertical-align:-2px;margin-left:2px}
+.map-link:hover{text-decoration:underline;text-underline-offset:3px}
+.body .venue{align-items:flex-start}
+.body .venue .icon{margin-top:3px}
+.body .venue span{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){
+  #districts{gap:5px;padding:11px 0}
+  #districts button{padding:7px 10px;font-size:13px}
+  .tags{gap:6px;flex-wrap:wrap}
+  .tags span+span:before{margin-right:1px}
+}

@@ -54,6 +54,7 @@ export function filterBase(events, f, saved) {
   return events.filter(event => {
     if (f.view === 'saved' && !saved.has(event.id)) return false;
     if (f.city && event.city !== f.city) return false;
+    if (f.locality && event.locality !== f.locality) return false;
     if (f.price && event.price !== f.price) return false;
     if (f.category && (f.category === '常設景點' ? !!event.sessions : event.category !== f.category)) return false;
     if (f.setting && event.setting !== f.setting &&
@@ -121,6 +122,7 @@ export function sortResults(list, sort, today) {
       if (e.setting === '戶外' && result.length === 2) value += 4;
       if (e.price === '免費' && !result.length) value += 3;
       if (e.category === '故事閱讀' && !result.length) value += 1;
+      if (e.street === '') value -= 2;
       if (e.notes.includes('售完')) value -= 3;
       return value;
     };
