@@ -1,10 +1,13 @@
 {
-  "updatedAt": "2026-12-13T00:13:29+08:00",
-  "unavailableFeeds": [
-    "bigcity",
-    "taimall",
-    "skm"
-  ],
+  "updatedAt": "2026-12-13T00:16:59+08:00",
+  "unavailableFeeds": [],
+  "retailCheckedAt": {
+    "bigcity": "2026-12-13T00:16:23+08:00",
+    "ikea": "2026-12-13T00:16:59+08:00",
+    "shang": "2026-12-13T00:16:59+08:00",
+    "skm": "2026-12-13T00:16:23+08:00",
+    "taimall": "2026-12-13T00:16:23+08:00"
+  },
   "events": [
     {
       "id": "moc-f938add256cab314a899",

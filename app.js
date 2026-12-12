@@ -14,6 +14,7 @@ const two = value => String(value).padStart(2,'0');
 const dateString = d => d.replaceAll('-', '/');
 const storageKey = 'kids-explorer:saved';
 const views = ['explore', 'calendar', 'saved'];
+const providers = {bigcity:'遠東巨城', taimall:'台茂', skm:'新光三越', shang:'尚順', ikea:'IKEA', zoo:'臺北市立動物園', places:'常設景點'};
 const defaults = {city:'', locality:'', price:'', setting:'', category:'', date:'', q:'', sort:'推薦排序'};
 const state = {...defaults, view:'explore'};
 const saved = new Set();
@@ -207,7 +208,10 @@ function render(reset = true) {
   const notices = [];
   if (!all.length) notices.push('活動資料暫時無法載入，請稍後再試。');
   else if (!updated) notices.push('活動資料暫時無法載入，目前只顯示常設景點。');
-  else if (failed.length) notices.push('部分來源暫時無法更新，請先向主辦單位確認。');
+  else if (failed.length) {
+    const names = [...new Set(failed.map(feed => providers[feed] || '文化部'))].join('、');
+    notices.push(esc(names) + '的資料尚未更新，請先向主辦單位確認。');
+  }
   if (stale) notices.push('活動資料已超過一週未更新，請先確認場次。');
   $('#notice').hidden = !notices.length;
   $('#notice').innerHTML = notices.join(' ') + ' <button type="button" data-retry>重新載入</button>';
