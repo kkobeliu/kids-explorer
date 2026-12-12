@@ -1,0 +1,53 @@
+name: 更新親子活動與發布網站
+
+on:
+  schedule:
+    # GitHub Actions uses UTC. 00:00 UTC is 08:00 in Taiwan.
+    - cron: '0 0 * * 3,4,5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/**'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: kids-explorer-pages
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Test activity conversion
+        run: python -m unittest discover -s scripts
+      - name: Collect upcoming activities
+        run: python scripts/refresh.py
+      - name: Validate public files
+        run: python scripts/validate.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
