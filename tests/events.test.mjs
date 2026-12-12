@@ -100,3 +100,18 @@ test('sorting retains all matches and uses the selected slot for chronological o
   assert.deepEqual(sorted('推薦排序').sort(), ['exhibition', 'park', 'story']);
   assert.deepEqual(sortResults([], '推薦排序', day), []);
 });
+
+import { withLocation } from '../site/locations.js';
+
+test('county, city and district are preserved without guessing from a street', () => {
+  const place = (city, address) => withLocation({city, address, title:'活動',venue:'館舍'});
+  assert.equal(place('台北','100 臺北市中正區中山南路21號').locality, '台北市中正區');
+  assert.equal(place('台中','台中市北區學士路98號').locality,'台中市北區');
+  assert.equal(place('桃園','桃園市中壢區中美路16號').locality,'桃園市中壢區');
+  assert.equal(place('苗栗','竹南鎮公園路206號').address,'苗栗縣竹南鎮公園路206號');
+  const places = ['新竹縣竹北市文興路一段123號','新竹市東區中央路239號','新竹縣竹東鎮東寧路一段','新竹市北區'].map(a=>place('新竹',a));
+  assert.deepEqual(places.map(e=>e.locality),['新竹縣竹北市','新竹市東區','新竹縣竹東鎮','新竹市北區']);
+  assert.equal(places.at(-1).street, '');
+  assert.deepEqual(filterBase(places,{city:'新竹',locality:'新竹縣竹北市',q:'文興路'}), [places[0]]);
+  assert.equal(place('新竹','新竹市東大路').locality,'新竹市');
+});

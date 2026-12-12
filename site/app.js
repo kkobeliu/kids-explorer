@@ -1,6 +1,7 @@
 import { icon } from './icons.js';
 import { cities, dateTimeTW, upcoming, dateSpan, matchingSlot, filterBase, sortResults, artwork,
-         dateLabel, shortDay, addDays, weekday, dayNumber, dayKey, parseDay } from './events.js';
+         dateLabel, shortDay, addDays, weekday, dayNumber, dayKey, parseDay } from './events.js?v=2';
+import { withLocation } from './locations.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => document.querySelectorAll(selector);
@@ -13,7 +14,7 @@ const two = value => String(value).padStart(2,'0');
 const dateString = d => d.replaceAll('-', '/');
 const storageKey = 'kids-explorer:saved';
 const views = ['explore', 'calendar', 'saved'];
-const defaults = {city:'', price:'', setting:'', category:'', date:'', q:'', sort:'推薦排序'};
+const defaults = {city:'', locality:'', price:'', setting:'', category:'', date:'', q:'', sort:'推薦排序'};
 const state = {...defaults, view:'explore'};
 const saved = new Set();
 try {
@@ -51,6 +52,12 @@ function controls() {
   $('#choices').innerHTML = (state.view === 'calendar' ? ['price','setting','category'] :
     ['date','price','setting','category']).map(picker).join('');
   $('#order').innerHTML = picker('sort');
+  const districts = $('#districts');
+  const available = events.filter(e => e.city === state.city && (state.view !== 'saved' || saved.has(e.id)));
+  const areas = [...new Set(available.map(e => e.locality))].sort((a,b) => a.localeCompare(b,'zh-TW'));
+  districts.hidden = !areas.length;
+  districts.innerHTML = ['', ...areas].map(area =>
+    `<button type="button" data-area="${esc(area)}" aria-pressed="${state.locality === area}">${esc(area || '全部鄉鎮市區')}</button>`).join('');
   for (const a of $$('nav a')) {
     if (state.view === a.dataset.view) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
@@ -99,6 +106,13 @@ function when(e) {
   }
   return (s.start.slice(0,4) !== today().slice(0,4) ? s.start.slice(0,4) + '/' : '') + dateLabel(s.start);
 }
+function addressLink(e, css='') {
+  const url = e.street
+    ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.address)
+    : safeUrl(e.contact || e.url);
+  const label = e.street ? e.address : e.address + '（詳細地址請洽主辦）';
+  return `<a class="${css}" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${e.street ? '在地圖開啟' : '查看主辦公告'}，${esc(label)}">${esc(label)} ${icon('external')}</a>`;
+}
 const priceClass = e => e.price === '免費' ? 'free' : e.price === '付費' ? 'paid' : 'unknown';
 const settingIcon = e => e.setting === '室內' ? 'home' : e.setting === '待確認' ? 'info' : 'sun';
 const settingLabel = e => e.setting === '待確認' ? '場地待確認' : e.setting;
@@ -111,15 +125,20 @@ function card(e) {
       <span class="badge ${priceClass(e)}">${e.price === '待確認' ? '費用待確認' : esc(e.price)}</span>${heart(e)}
     </div>
     <div class="body">
-      <div class="tags"><span>${icon('pin')}${esc(e.city)}</span><span>${icon(settingIcon(e))}${esc(settingLabel(e))}</span><span>${esc(e.category)}</span></div>
+      <div class="tags"><span>${icon('pin')}${esc(e.locality)}</span><span>${icon(settingIcon(e))}${esc(settingLabel(e))}</span><span>${esc(e.category)}</span></div>
       <h3><button type="button" class="open-card" data-open="${esc(e.id)}">${esc(title)}</button></h3>
       <p>${icon('calendar')}<span>${when(e)}　${esc(e.slot.time)}</span>${note ? '<small>' + note + '</small>' : ''}</p>
-      <p>${icon('pin')}<span>${esc(e.venue)}</span></p>
+      <p class="venue">${icon('pin')}<span>${esc(e.venue)}</span></p>
+      ${addressLink(e,'map-link')}
     </div>
   </article>`;
 }
 function render(reset = true) {
   if (!loaded) return;
+  const url = new URL(location.href);
+  if (state.locality && state.view === 'explore') url.searchParams.set('area', state.locality);
+  else url.searchParams.delete('area');
+  if (url.href !== location.href) history.replaceState(null, '', url);
   if (reset) pageSize = 12;
   events = upcoming(all,dateTimeTW());
   controls();
@@ -212,15 +231,14 @@ function showDetails(e) {
   const schedule = e.sessions ? description(slot) +
     (e.sessions.length > 1 ? `<details><summary>查看全部 ${e.sessions.length} 個場次</summary>${e.sessions.map(s=>`<div>${description(s)}</div>`).join('')}</details>` : '') :
       esc(days) + '　' + esc(e.time);
-  const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.address + ' ' + e.venue);
   const row = (glyph,label,html) => `<div class="fact"><dt>${icon(glyph)}${label}</dt><dd>${html}</dd></div>`;
   showPanel(`<div class="detail-art">${picture(e)}${heart(e)}<small>活動示意圖</small></div>
     <div class="details">
-    <div class="context">${esc(e.city)}　·　${esc(e.category)}${!e.sessions ? '　·　常設景點' : ''}</div>
+    <div class="context">${esc(e.locality)}　·　${esc(e.category)}${!e.sessions ? '　·　常設景點' : ''}</div>
     <h2 id="dialog-title">${esc(e.title)}</h2>
     <p>${esc(e.description)}</p>
     <dl>${row('calendar','時間',schedule)}
-      ${row('pin','地點',`<b>${esc(e.venue)}</b><br><a href="${esc(map)}" target="_blank" rel="noopener noreferrer">${esc(e.address)} ${icon('external')}</a>`)}
+      ${row('pin','地點',`<b>${esc(e.venue)}</b><br>${addressLink(e)}`)}
       ${row('ticket','費用',`<strong class="${priceClass(e)}">${esc(e.price)}</strong> ${e.cost !== e.price ? esc(e.cost) : ''}`)}
       ${row(settingIcon(e),'場地',esc(e.setting) + (e.inferredSetting ? '（依場館資訊推估）' : ''))}
       ${row('users','適齡',esc(e.age))}
@@ -269,7 +287,13 @@ function goHome() {
 function route() {
   const hash = location.hash.slice(1), view = views.includes(hash) ? hash : 'explore';
   if (panel.open) panel.close();
-  navigate(view, true);
+  const initialArea = new URLSearchParams(location.search).get('area');
+  const match = view === 'explore' && !hash.startsWith('event=') &&
+    all.find(e => e.locality === initialArea);
+  if (match) {
+    Object.assign(state,defaults,{city:match.city, locality:match.locality});
+    navigate(view);
+  } else navigate(view, true);
   scrollTo(0,0);
   if (hash.startsWith('event=')) {
     const event = events.find(e => e.id === hash.slice(6));
@@ -281,6 +305,7 @@ async function share() {
   const e = events.find(e=>e.id === selectedId);
   if (!e) return;
   const url = new URL(location.href);
+  url.searchParams.delete('area');
   url.hash = 'event=' + e.id;
   try {
     if (navigator.share) await navigator.share({title:e.title,url:url.href});
@@ -308,8 +333,13 @@ document.addEventListener('click', event => {
     $(`[data-toggle="${d.option}"]`).focus({preventScroll:true});
   } else if (d.city !== undefined) {
     state.city = Number(d.city) ? cities[d.city] : '';
+    state.locality = '';
     render();
     $(`[data-city="${d.city}"]`).focus({preventScroll:true});
+  } else if (d.area !== undefined) {
+    state.locality = d.area;
+    render();
+    $('#districts [aria-pressed="true"]').focus({preventScroll:true});
   } else if (d.day) {
     state.date = d.day;
     month = d.day.slice(0,8) + '01';
@@ -382,11 +412,11 @@ async function loadData() {
   if (hakka) {
     const guide = guides.find(e => e.id === 'hakka-kids');
     if (guide) {
-      Object.assign(hakka, {days:guide.days,age:guide.age,notes:guide.notes + ' ' + hakka.notes});
+      Object.assign(hakka, {address:guide.address,days:guide.days,age:guide.age,notes:guide.notes + ' ' + hakka.notes});
       guides = guides.filter(g => g !== guide);
     }
   }
-  all = [...live, ...guides];
+  all = [...live, ...guides].map(withLocation);
   updated = snapshot?.updatedAt || '';
   failed = snapshot?.unavailableFeeds || [];
   if (!places.value) failed.push('places');
