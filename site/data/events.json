@@ -2,9 +2,9 @@
   "updatedAt": "2026-12-13T00:11:24+08:00",
   "unavailableFeeds": [],
   "retailCheckedAt": {
-    "bigcity": "2026-12-18T08:00:01+08:00",
-    "skm": "2026-12-18T08:00:01+08:00",
-    "taimall": "2026-12-18T08:00:01+08:00"
+    "bigcity": "2026-12-23T08:01:00+08:00",
+    "skm": "2026-12-23T08:01:00+08:00",
+    "taimall": "2026-12-23T08:01:00+08:00"
   },
   "events": [
     {
@@ -1421,41 +1421,6 @@
       "image": "https://www.ss-plaza.com.tw/wp-content/uploads/2026/11/%E7%94%9C%E5%9C%88%E8%80%B6%E8%AA%95%E6%85%B6%E5%85%B8FB-1200x900-1.jpg",
       "references": [
         "https://www.ss-plaza.com.tw/"
-      ],
-      "retail": true
-    },
-    {
-      "id": "taimall-2ae1964b6039ee96d8c2",
-      "feed": "taimall",
-      "title": "萌萌聖誕雪橇隊",
-      "city": "桃園",
-      "address": "桃園市蘆竹區南崁路一段112號",
-      "venue": "台茂購物中心・3F超值手作教室",
-      "start": "2026-12-19",
-      "end": "2026-12-19",
-      "range": false,
-      "time": "14:30–15:30",
-      "sessions": [
-        {
-          "start": "2026-12-19",
-          "end": "2026-12-19",
-          "range": false,
-          "time": "14:30–15:30"
-        }
-      ],
-      "price": "付費",
-      "cost": "材料費 390 元／人",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "手作體驗",
-      "age": "5 歲以上",
-      "description": "和孩子一起製作「萌萌聖誕雪橇隊」，學習手捏黏土技巧及黏貼擺設技巧。",
-      "notes": "每位小朋友可由一位家長陪同。報名時間 即日起~12/15(二)23:00。未滿 10 人不開課。",
-      "source": "台茂購物中心",
-      "image": "https://www.taimall.com.tw/data/news/179438648027JDJ_0.jpg",
-      "url": "https://www.taimall.com.tw/news.php?act=view&no=528&cid=4",
-      "references": [
-        "https://www2.taimall.com.tw/TMEvent/EventContent.aspx?guid=9BC20596-F94E-4BCB-8DFA-1D09F4AACFD7"
       ],
       "retail": true
     },
