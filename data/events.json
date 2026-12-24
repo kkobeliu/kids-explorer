@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-24T08:04:23+08:00",
+  "updatedAt": "2026-12-24T13:38:24+08:00",
   "unavailableFeeds": [],
   "retailCheckedAt": {
     "bigcity": "2026-12-24T08:04:23+08:00",
-    "ikea": "2026-12-24T08:04:23+08:00",
-    "shang": "2026-12-24T08:04:23+08:00",
+    "ikea": "2026-12-24T13:38:24+08:00",
+    "shang": "2026-12-24T13:38:24+08:00",
     "skm": "2026-12-24T08:04:23+08:00",
     "taimall": "2026-12-24T08:03:05+08:00"
   },
@@ -450,48 +450,6 @@
       ]
     },
     {
-      "id": "zoo-b2c49b93dfca609045fe",
-      "feed": "zoo",
-      "title": "保母講古・栗喉蜂虎寶寶日記",
-      "city": "台北",
-      "venue": "臺北市立動物園・穿山甲館",
-      "address": "臺北市文山區新光路二段30號",
-      "start": "2026-12-24",
-      "end": "2026-12-31",
-      "time": "11:00–11:25",
-      "range": false,
-      "sessions": [
-        {
-          "start": "2026-12-24",
-          "end": "2026-12-24",
-          "range": false,
-          "time": "11:00–11:25"
-        },
-        {
-          "start": "2026-12-31",
-          "end": "2026-12-31",
-          "range": false,
-          "time": "11:00–11:25"
-        }
-      ],
-      "price": "付費",
-      "cost": "需入園，活動如有其他費用以現場為準。入園全票 100 元，臺北市民票 60 元，6–11 歲 50 元。未滿 6 歲或持臺北市國小數位學生證免費，優惠需出示證件。",
-      "references": [
-        "https://www.zoo.gov.taipei/cp.aspx?n=7D54CBE2525F75B8",
-        "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11",
-        "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11&s=F3BC09EC36168CB6"
-      ],
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "自然探索",
-      "description": "帶孩子到穿山甲館聽動物保育員介紹「栗喉蜂虎寶寶日記」，從照養工作認識動物。",
-      "age": "親子共遊",
-      "notes": "16:00 停止入園。遇休園、動物狀況不佳或天候不佳可能調整或暫停，請先查閱園方公告。活動禁止錄音、錄影及直播。",
-      "url": "https://www.zoo.gov.taipei/News_Content.aspx?n=FF99E6A67512AD9B&sms=9D72E82EC16F3E64&s=6D110B3317C54B2B",
-      "source": "臺北市立動物園",
-      "image": ""
-    },
-    {
       "id": "moc-625eb647df063f699798",
       "feed": 6,
       "title": "《羊羊得意：繪本與玩偶的奇想世界》",
@@ -829,6 +787,42 @@
       "inferredSetting": true,
       "category": "自然探索",
       "description": "帶孩子到無尾熊館聽動物保育員介紹「無尾熊繁殖策略與行為」，從照養工作認識動物。",
+      "age": "親子共遊",
+      "notes": "16:00 停止入園。遇休園、動物狀況不佳或天候不佳可能調整或暫停，請先查閱園方公告。活動禁止錄音、錄影及直播。",
+      "url": "https://www.zoo.gov.taipei/News_Content.aspx?n=FF99E6A67512AD9B&sms=9D72E82EC16F3E64&s=6D110B3317C54B2B",
+      "source": "臺北市立動物園",
+      "image": ""
+    },
+    {
+      "id": "zoo-b2c49b93dfca609045fe",
+      "feed": "zoo",
+      "title": "保母講古・栗喉蜂虎寶寶日記",
+      "city": "台北",
+      "venue": "臺北市立動物園・穿山甲館",
+      "address": "臺北市文山區新光路二段30號",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "time": "11:00–11:25",
+      "range": false,
+      "sessions": [
+        {
+          "start": "2026-12-31",
+          "end": "2026-12-31",
+          "range": false,
+          "time": "11:00–11:25"
+        }
+      ],
+      "price": "付費",
+      "cost": "需入園，活動如有其他費用以現場為準。入園全票 100 元，臺北市民票 60 元，6–11 歲 50 元。未滿 6 歲或持臺北市國小數位學生證免費，優惠需出示證件。",
+      "references": [
+        "https://www.zoo.gov.taipei/cp.aspx?n=7D54CBE2525F75B8",
+        "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11",
+        "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11&s=F3BC09EC36168CB6"
+      ],
+      "setting": "室內",
+      "inferredSetting": true,
+      "category": "自然探索",
+      "description": "帶孩子到穿山甲館聽動物保育員介紹「栗喉蜂虎寶寶日記」，從照養工作認識動物。",
       "age": "親子共遊",
       "notes": "16:00 停止入園。遇休園、動物狀況不佳或天候不佳可能調整或暫停，請先查閱園方公告。活動禁止錄音、錄影及直播。",
       "url": "https://www.zoo.gov.taipei/News_Content.aspx?n=FF99E6A67512AD9B&sms=9D72E82EC16F3E64&s=6D110B3317C54B2B",
