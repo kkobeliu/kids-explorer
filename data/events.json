@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-25T08:01:03+08:00",
+  "updatedAt": "2026-12-25T13:27:12+08:00",
   "unavailableFeeds": [],
   "retailCheckedAt": {
-    "bigcity": "2026-12-25T08:00:00+08:00",
-    "ikea": "2026-12-25T08:01:03+08:00",
-    "shang": "2026-12-25T08:01:03+08:00",
-    "skm": "2026-12-25T08:00:00+08:00",
+    "bigcity": "2026-12-25T13:27:12+08:00",
+    "ikea": "2026-12-25T13:27:12+08:00",
+    "shang": "2026-12-25T13:27:12+08:00",
+    "skm": "2026-12-25T13:27:12+08:00",
     "taimall": "2026-12-25T08:00:00+08:00"
   },
   "events": [
@@ -479,41 +479,6 @@
       "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b166cc3647a94570fc7aefb",
       "source": "文化部 iCulture",
       "image": "https://cloud.culture.tw/e_new_upload/signinImage/2026-12-07/7f6ff24f-a82f-4639-8c95-d35a076d8923/%E7%BE%8A%E7%BE%8A%E5%BE%97%E6%84%8F-_1024X768.jpg"
-    },
-    {
-      "id": "skm-958c59c90b62fd2e3f45",
-      "feed": "skm",
-      "title": "【遊戲愛樂園】聖誕交換禮物派對",
-      "city": "台北",
-      "venue": "新光三越台北天母店・遊戲愛樂園",
-      "address": "台北市士林區天母東路68號",
-      "start": "2026-12-25",
-      "end": "2026-12-25",
-      "time": "16:00",
-      "range": false,
-      "sessions": [
-        {
-          "start": "2026-12-25",
-          "end": "2026-12-25",
-          "time": "16:00",
-          "range": false
-        }
-      ],
-      "price": "待確認",
-      "cost": "活動費用請洽分店，入場優惠另計。",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "其他活動",
-      "description": "帶孩子到遊戲愛樂園參加聖誕交換禮物派對。",
-      "notes": "12/24、12/25 穿著指定聖誕萌獸襪可免費入園。請先確認參加資格、禮物規格及派對費用。",
-      "age": "依主辦單位公告",
-      "url": "https://www.skm.com.tw/page/151/202612080049",
-      "source": "新光三越",
-      "image": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1208/c393a09d-e7b0-436b-b237-c52e48704325.jpg.webp",
-      "references": [
-        "https://www.skm.com.tw/branch/4/1151"
-      ],
-      "retail": true
     },
     {
       "id": "zoo-6a914f4a41ffc7651c59",
