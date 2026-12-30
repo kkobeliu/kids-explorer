@@ -2,9 +2,9 @@
   "updatedAt": "2026-12-13T00:11:24+08:00",
   "unavailableFeeds": [],
   "retailCheckedAt": {
-    "bigcity": "2026-12-25T08:00:00+08:00",
-    "skm": "2026-12-25T08:00:00+08:00",
-    "taimall": "2026-12-25T08:00:00+08:00"
+    "bigcity": "2026-12-30T08:03:44+08:00",
+    "skm": "2026-12-30T08:02:37+08:00",
+    "taimall": "2026-12-30T08:02:37+08:00"
   },
   "events": [
     {
@@ -621,6 +621,41 @@
       "url": "https://www.opentix.life/program/2088199390794928129",
       "source": "OPENTIX 兩廳院文化生活",
       "image": "https://s3.resource.opentix.life/upload/program/17883200157078ssn0ZeRAW.jpeg"
+    },
+    {
+      "id": "bigcity-13635514-a578-4aac-b734-05ea7360cf98",
+      "feed": "bigcity",
+      "retail": true,
+      "title": "我在巨城過聖誕 圖文創作展",
+      "city": "新竹",
+      "venue": "遠東巨城購物中心 2F 挑空迴廊區",
+      "address": "新竹市東區中央路229號",
+      "start": "2026-12-15",
+      "end": "2027-01-14",
+      "time": "11:00–22:00",
+      "range": true,
+      "sessions": [
+        {
+          "start": "2026-12-15",
+          "end": "2027-01-14",
+          "time": "11:00–22:00",
+          "range": true
+        }
+      ],
+      "price": "待確認",
+      "cost": "官網未列參觀費用，請向巨城服務台確認。",
+      "age": "適合親子共賞，官網未列參觀年齡限制",
+      "setting": "室內",
+      "inferredSetting": true,
+      "category": "親子展覽",
+      "description": "欣賞幼兒園與國小孩子以巨城聖誕樹為主題創作的圖畫與故事，和孩子找找畫中的節日細節。",
+      "notes": "作品徵件已於 11 月 30 日截止，目前為公開展覽。假日開放時間請以商場公告為準。",
+      "url": "https://www.febigcity.com/bigcity/event/%E7%89%B9%E5%88%A5%E4%BC%81%E5%8A%83/13635514-a578-4aac-b734-05ea7360cf98",
+      "source": "遠東巨城購物中心",
+      "references": [
+        "https://www.febigcity.com/bigcity/About/Traffic"
+      ],
+      "image": "https://bc-game.febigcity.com/official/ImgUpload/event/app%E9%A6%96%E9%A0%81%E3%80%81%E5%88%97%E8%A1%A8%E3%80%81%E7%B8%AE%E5%9C%96-22_1797276359.jpg"
     },
     {
       "id": "zoo-70a5ac4285077a156ae1",
@@ -1623,41 +1658,6 @@
       "image": "https://s3.resource.opentix.life/upload/program/1789453389579aVkygvfi1N.jpeg"
     },
     {
-      "id": "skm-958c59c90b62fd2e3f45",
-      "feed": "skm",
-      "title": "【遊戲愛樂園】聖誕交換禮物派對",
-      "city": "台北",
-      "venue": "新光三越台北天母店・遊戲愛樂園",
-      "address": "台北市士林區天母東路68號",
-      "start": "2026-12-25",
-      "end": "2026-12-25",
-      "time": "16:00",
-      "range": false,
-      "sessions": [
-        {
-          "start": "2026-12-25",
-          "end": "2026-12-25",
-          "time": "16:00",
-          "range": false
-        }
-      ],
-      "price": "待確認",
-      "cost": "活動費用請洽分店，入場優惠另計。",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "其他活動",
-      "description": "帶孩子到遊戲愛樂園參加聖誕交換禮物派對。",
-      "notes": "12/24、12/25 穿著指定聖誕萌獸襪可免費入園。請先確認參加資格、禮物規格及派對費用。",
-      "age": "依主辦單位公告",
-      "url": "https://www.skm.com.tw/page/151/202612080049",
-      "source": "新光三越",
-      "image": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1208/c393a09d-e7b0-436b-b237-c52e48704325.jpg.webp",
-      "references": [
-        "https://www.skm.com.tw/branch/4/1151"
-      ],
-      "retail": true
-    },
-    {
       "id": "moc-23d7399b1b7975b8f15c",
       "feed": 4,
       "title": "白雪的奇幻邀請函",
@@ -1713,41 +1713,6 @@
       "image": "https://s3.resource.opentix.life/upload/program/1789641157124JSAmaVLMiR.png"
     },
     {
-      "id": "bigcity-d909b3bf-dd3c-43c3-a66f-818bb48483f2",
-      "feed": "bigcity",
-      "city": "新竹",
-      "title": "星際寶貝探索爬行賽 小寶組",
-      "venue": "遠東巨城購物中心 B1F多功能教室",
-      "address": "新竹市東區中央路229號",
-      "start": "2026-12-26",
-      "end": "2026-12-26",
-      "range": false,
-      "time": "14:00–17:00",
-      "sessions": [
-        {
-          "start": "2026-12-26",
-          "end": "2026-12-26",
-          "range": false,
-          "time": "14:00–17:00"
-        }
-      ],
-      "price": "付費",
-      "cost": "每人 NT$ 150",
-      "age": "2025/10/1 至 2026/2/28 出生",
-      "setting": "室內",
-      "inferredSetting": true,
-      "description": "小寶寶從起點爬向終點，挑戰限時爬行。親友可以在起點或終點加油，途中不能扶抱寶寶。",
-      "notes": "現場不受理報名或候補。依簡訊指定梯次報到，請帶寶寶健保卡或寶寶手冊。每位寶寶最多 6 位親友陪同。",
-      "category": "其他活動",
-      "url": "https://www.febigcity.com/bigcity/event/%E7%89%B9%E5%88%A5%E4%BC%81%E5%8A%83/d909b3bf-dd3c-43c3-a66f-818bb48483f2",
-      "source": "遠東巨城購物中心",
-      "references": [
-        "https://www.febigcity.com/bigcity/About/Traffic"
-      ],
-      "image": "https://bc-game.febigcity.com/official/ImgUpload/event/app-02_1795688579.jpg",
-      "retail": true
-    },
-    {
       "id": "moc-3b6be944f4a7852242ba",
       "feed": 4,
       "title": "銀河谷音劇團《屁屁偵探》南方島嶼的神秘遺跡",
@@ -1783,76 +1748,6 @@
       "url": "https://www.opentix.life/program/2086734015886159873",
       "source": "OPENTIX 兩廳院文化生活",
       "image": "https://s3.resource.opentix.life/upload/program/1786526651295vsgYDdOUaY.jpeg"
-    },
-    {
-      "id": "skm-51d6f11196d1ea886b5f",
-      "feed": "skm",
-      "title": "小小故事偵探團-跟著Miss Kay一起，找出誰是「蛋糕小偷」",
-      "city": "台北",
-      "venue": "新光三越台北天母店",
-      "address": "台北市士林區天母東路68號",
-      "start": "2026-12-27",
-      "end": "2026-12-27",
-      "time": "14:00–15:00",
-      "range": false,
-      "sessions": [
-        {
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "time": "14:00–15:00",
-          "range": false
-        }
-      ],
-      "price": "待確認",
-      "cost": "活動費用請洽分店，入場優惠另計。",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "故事閱讀",
-      "description": "和 Miss Kay 聽英文繪本，從故事找線索，猜猜誰偷走了蛋糕，再一起玩著色遊戲。",
-      "notes": "請先向分店確認報名、樓層、費用及年齡限制。",
-      "age": "依主辦單位公告",
-      "url": "https://www.skm.com.tw/page/151/202611111001",
-      "source": "新光三越",
-      "image": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1118/e182598b-f58b-4e4b-9ae4-ce48b0079f05.jpg.webp",
-      "references": [
-        "https://www.skm.com.tw/branch/4/1151"
-      ],
-      "retail": true
-    },
-    {
-      "id": "bigcity-9d63577f-d34d-484b-b844-f5dc38bbb885",
-      "feed": "bigcity",
-      "city": "新竹",
-      "title": "星際寶貝探索搬運賽 大寶組",
-      "venue": "遠東巨城購物中心 B1F多功能教室",
-      "address": "新竹市東區中央路229號",
-      "start": "2026-12-27",
-      "end": "2026-12-27",
-      "range": false,
-      "time": "14:00–17:00",
-      "sessions": [
-        {
-          "start": "2026-12-27",
-          "end": "2026-12-27",
-          "range": false,
-          "time": "14:00–17:00"
-        }
-      ],
-      "price": "付費",
-      "cost": "每人 NT$ 150",
-      "age": "2024/12/1 至 2025/4/30 出生",
-      "setting": "室內",
-      "inferredSetting": true,
-      "description": "寶寶拿著指定物品，自己從起點走到終點。親友可以加油，途中不能伸手協助。",
-      "notes": "現場不受理報名或候補。依簡訊指定梯次報到，請帶寶寶健保卡或寶寶手冊。每位寶寶最多 6 位親友陪同。",
-      "category": "其他活動",
-      "url": "https://www.febigcity.com/bigcity/event/%E7%89%B9%E5%88%A5%E4%BC%81%E5%8A%83/9d63577f-d34d-484b-b844-f5dc38bbb885",
-      "source": "遠東巨城購物中心",
-      "references": [
-        "https://www.febigcity.com/bigcity/About/Traffic"
-      ],
-      "image": "https://bc-game.febigcity.com/official/ImgUpload/event/app-05_1795688866.jpg",
-      "retail": true
     },
     {
       "id": "moc-9b0a66d684a11b0b7428",
