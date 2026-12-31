@@ -2,9 +2,9 @@
   "updatedAt": "2026-12-13T00:11:24+08:00",
   "unavailableFeeds": [],
   "retailCheckedAt": {
-    "bigcity": "2026-12-30T08:03:44+08:00",
-    "skm": "2026-12-30T08:02:37+08:00",
-    "taimall": "2026-12-30T08:02:37+08:00"
+    "bigcity": "2026-12-31T08:04:02+08:00",
+    "skm": "2026-12-31T08:02:51+08:00",
+    "taimall": "2026-12-31T08:02:51+08:00"
   },
   "events": [
     {
@@ -1816,6 +1816,47 @@
       "retail": true
     },
     {
+      "id": "bigcity-b0c0eaf6-4ff7-4c06-a68e-5c0f53f16925",
+      "feed": "bigcity",
+      "retail": true,
+      "title": "阿Mall冬日挑戰賽-親子疊杯挑戰賽",
+      "city": "新竹",
+      "venue": "遠東巨城購物中心 1F 室內廣場",
+      "address": "新竹市東區中央路229號",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "range": false,
+      "time": "14:00",
+      "sessions": [
+        {
+          "start": "2027-01-02",
+          "end": "2027-01-02",
+          "range": false,
+          "time": "14:00"
+        },
+        {
+          "start": "2027-01-02",
+          "end": "2027-01-02",
+          "range": false,
+          "time": "16:00"
+        }
+      ],
+      "price": "待確認",
+      "cost": "官網未公告參加費用，請向巨城服務台確認。",
+      "age": "6–12 歲兒童與家長組隊",
+      "setting": "室內",
+      "inferredSetting": false,
+      "category": "其他活動",
+      "description": "孩子和家長組隊，在 30 秒內完成疊杯挑戰。",
+      "notes": "每場限 15 組親子參加。出發前請向服務台確認報名方式和剩餘名額。",
+      "url": "https://www.febigcity.com/bigcity/event/%E7%89%B9%E5%88%A5%E4%BC%81%E5%8A%83/b0c0eaf6-4ff7-4c06-a68e-5c0f53f16925",
+      "source": "遠東巨城購物中心",
+      "references": [
+        "https://www.febigcity.com/bigcity/About/Traffic"
+      ],
+      "image": "https://bc-game.febigcity.com/official/ImgUpload/event/%E5%AE%98%E7%B6%B2banner-09_1798455436.jpg"
+    },
+    {
       "id": "taimall-fb946013be91b7b3a4bb",
       "feed": "taimall",
       "title": "波力安寶見面會",
@@ -2045,6 +2086,47 @@
       "url": "https://www.opentix.life/program/2118628850600804353",
       "source": "OPENTIX 兩廳院文化生活",
       "image": "https://s3.resource.opentix.life/upload/program/17939552023403GFyExuCJn.png"
+    },
+    {
+      "id": "bigcity-2d0a1fc7-e8c6-4798-a5a1-eef9b187cff2",
+      "feed": "bigcity",
+      "retail": true,
+      "title": "阿Mall冬日挑戰賽-親子比手畫腳",
+      "city": "新竹",
+      "venue": "遠東巨城購物中心 1F 室內廣場",
+      "address": "新竹市東區中央路229號",
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "range": false,
+      "time": "14:00",
+      "sessions": [
+        {
+          "start": "2027-01-09",
+          "end": "2027-01-09",
+          "range": false,
+          "time": "14:00"
+        },
+        {
+          "start": "2027-01-09",
+          "end": "2027-01-09",
+          "range": false,
+          "time": "16:00"
+        }
+      ],
+      "price": "待確認",
+      "cost": "官網未公告參加費用，請向巨城服務台確認。",
+      "age": "6–12 歲兒童與家長組隊",
+      "setting": "室內",
+      "inferredSetting": false,
+      "category": "其他活動",
+      "description": "孩子用動作比出題目，家長來猜，一起在限時內完成挑戰。",
+      "notes": "每場限 15 組親子參加。出發前請向服務台確認報名方式和剩餘名額。",
+      "url": "https://www.febigcity.com/bigcity/event/%E7%89%B9%E5%88%A5%E4%BC%81%E5%8A%83/2d0a1fc7-e8c6-4798-a5a1-eef9b187cff2",
+      "source": "遠東巨城購物中心",
+      "references": [
+        "https://www.febigcity.com/bigcity/About/Traffic"
+      ],
+      "image": "https://bc-game.febigcity.com/official/ImgUpload/event/%E5%AE%98%E7%B6%B2banner-10_1798455567.jpg"
     },
     {
       "id": "moc-76c78ffff10e7abe9432",
