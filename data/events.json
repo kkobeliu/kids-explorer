@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T08:04:39+08:00",
+  "updatedAt": "2026-12-31T13:47:49+08:00",
   "unavailableFeeds": [],
   "retailCheckedAt": {
     "bigcity": "2026-12-31T08:04:02+08:00",
-    "ikea": "2026-12-31T08:04:39+08:00",
-    "shang": "2026-12-31T08:04:39+08:00",
+    "ikea": "2026-12-31T13:47:49+08:00",
+    "shang": "2026-12-31T13:47:49+08:00",
     "skm": "2026-12-31T08:02:51+08:00",
     "taimall": "2026-12-31T08:02:51+08:00"
   },
@@ -50,37 +50,6 @@
       "references": [
         "https://www.nmns.edu.tw/ch/visit/ticket/"
       ]
-    },
-    {
-      "id": "moc-595e7623bda2136d4527",
-      "feed": 6,
-      "title": "作伙歡喜來閱讀～閱翻悅有趣：老庄社區圖書展（借閱活動）",
-      "city": "苗栗",
-      "venue": "老庄社區活動中心1樓",
-      "address": "苗栗縣卓蘭鎮",
-      "start": "2026-01-01",
-      "end": "2026-12-31",
-      "time": "08:00–12:00",
-      "range": true,
-      "sessions": [
-        {
-          "start": "2026-01-01",
-          "end": "2026-12-31",
-          "time": "08:00–12:00",
-          "range": true
-        }
-      ],
-      "price": "免費",
-      "cost": "免費",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "故事閱讀",
-      "description": "老庄社區圖書借閱活動，由卓蘭鎮立圖書館提供書籍在老庄社區活動中心1樓社區書櫃展出，並提供社區民眾借閱。",
-      "age": "依主辦單位公告",
-      "notes": "展期內可能有休館日，出發前請確認開館時間。",
-      "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=697fae3726b32454e437c65b",
-      "source": "文化部 iCulture",
-      "image": ""
     },
     {
       "id": "moc-965b69c872ef396fcbb1",
@@ -448,78 +417,6 @@
       "references": [
         "https://www.nmns.edu.tw/ch/visit/ticket/"
       ]
-    },
-    {
-      "id": "zoo-6a914f4a41ffc7651c59",
-      "feed": "zoo",
-      "title": "教育駐站・認識越南鷴",
-      "city": "台北",
-      "venue": "臺北市立動物園・教育中心前",
-      "address": "臺北市文山區新光路二段30號",
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "time": "09:30–11:30",
-      "range": false,
-      "sessions": [
-        {
-          "start": "2026-12-31",
-          "end": "2026-12-31",
-          "range": false,
-          "time": "09:30–11:30"
-        }
-      ],
-      "price": "付費",
-      "cost": "需入園，活動如有其他費用以現場為準。入園全票 100 元，臺北市民票 60 元，6–11 歲 50 元。未滿 6 歲或持臺北市國小數位學生證免費，優惠需出示證件。",
-      "references": [
-        "https://www.zoo.gov.taipei/cp.aspx?n=7D54CBE2525F75B8",
-        "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11",
-        "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11&s=F3BC09EC36168CB6"
-      ],
-      "setting": "戶外",
-      "inferredSetting": true,
-      "category": "自然探索",
-      "description": "到教育中心前參加本月的「認識越南鷴」解說，和孩子一起認識動物生態。",
-      "age": "親子共遊",
-      "notes": "16:00 停止入園。遇休園、動物狀況不佳或天候不佳可能調整或暫停，請先查閱園方公告。",
-      "url": "https://www.zoo.gov.taipei/News_Content.aspx?n=FF99E6A67512AD9B&sms=9D72E82EC16F3E64&s=6D110B3317C54B2B",
-      "source": "臺北市立動物園",
-      "image": ""
-    },
-    {
-      "id": "zoo-b2c49b93dfca609045fe",
-      "feed": "zoo",
-      "title": "保母講古・栗喉蜂虎寶寶日記",
-      "city": "台北",
-      "venue": "臺北市立動物園・穿山甲館",
-      "address": "臺北市文山區新光路二段30號",
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "time": "11:00–11:25",
-      "range": false,
-      "sessions": [
-        {
-          "start": "2026-12-31",
-          "end": "2026-12-31",
-          "range": false,
-          "time": "11:00–11:25"
-        }
-      ],
-      "price": "付費",
-      "cost": "需入園，活動如有其他費用以現場為準。入園全票 100 元，臺北市民票 60 元，6–11 歲 50 元。未滿 6 歲或持臺北市國小數位學生證免費，優惠需出示證件。",
-      "references": [
-        "https://www.zoo.gov.taipei/cp.aspx?n=7D54CBE2525F75B8",
-        "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11",
-        "https://www.zoo.gov.taipei/cp.aspx?n=763493FD7ECCAA11&s=F3BC09EC36168CB6"
-      ],
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "自然探索",
-      "description": "帶孩子到穿山甲館聽動物保育員介紹「栗喉蜂虎寶寶日記」，從照養工作認識動物。",
-      "age": "親子共遊",
-      "notes": "16:00 停止入園。遇休園、動物狀況不佳或天候不佳可能調整或暫停，請先查閱園方公告。活動禁止錄音、錄影及直播。",
-      "url": "https://www.zoo.gov.taipei/News_Content.aspx?n=FF99E6A67512AD9B&sms=9D72E82EC16F3E64&s=6D110B3317C54B2B",
-      "source": "臺北市立動物園",
-      "image": ""
     },
     {
       "id": "taimall-f4af5bc32366cdd0a797",
