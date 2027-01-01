@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2027-01-01T08:01:43+08:00",
+  "updatedAt": "2027-01-01T14:09:08+08:00",
   "unavailableFeeds": [
     "zoo"
   ],
   "retailCheckedAt": {
     "bigcity": "2027-01-01T08:00:00+08:00",
-    "ikea": "2027-01-01T08:01:43+08:00",
-    "shang": "2027-01-01T08:01:43+08:00",
+    "ikea": "2027-01-01T14:09:08+08:00",
+    "shang": "2027-01-01T14:09:08+08:00",
     "skm": "2027-01-01T08:01:19+08:00",
     "taimall": "2027-01-01T08:00:00+08:00"
   },
@@ -112,12 +112,12 @@
       "setting": "室內",
       "inferredSetting": true,
       "category": "親子展覽",
-      "description": "新的一年，象徵著希望與新生，也意味著迎接全新的自己。 苗北藝文中心於新春時節推出《羊羊得意：繪本與玩偶的奇想世界》聯展…",
+      "description": "《羊羊得意：繪本與玩偶的奇想世界》在苗北藝文中心舉辦，詳細內容請參閱活動頁面。",
       "age": "依主辦單位公告",
       "notes": "展期內可能有休館日，出發前請確認開館時間。",
       "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6b166cc3647a94570fc7aefb",
       "source": "文化部 iCulture",
-      "image": "https://cloud.culture.tw/e_new_upload/signinImage/2026-12-07/7f6ff24f-a82f-4639-8c95-d35a076d8923/%E7%BE%8A%E7%BE%8A%E5%BE%97%E6%84%8F-_1024X768.jpg"
+      "image": ""
     },
     {
       "id": "moc-2bdd5ceb7cc35e6f4d9a",
