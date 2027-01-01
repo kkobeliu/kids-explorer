@@ -1,12 +1,14 @@
 {
-  "updatedAt": "2026-12-31T13:47:49+08:00",
-  "unavailableFeeds": [],
+  "updatedAt": "2027-01-01T08:01:43+08:00",
+  "unavailableFeeds": [
+    "zoo"
+  ],
   "retailCheckedAt": {
-    "bigcity": "2026-12-31T08:04:02+08:00",
-    "ikea": "2026-12-31T13:47:49+08:00",
-    "shang": "2026-12-31T13:47:49+08:00",
-    "skm": "2026-12-31T08:02:51+08:00",
-    "taimall": "2026-12-31T08:02:51+08:00"
+    "bigcity": "2027-01-01T08:00:00+08:00",
+    "ikea": "2027-01-01T08:01:43+08:00",
+    "shang": "2027-01-01T08:01:43+08:00",
+    "skm": "2027-01-01T08:01:19+08:00",
+    "taimall": "2027-01-01T08:00:00+08:00"
   },
   "events": [
     {
@@ -49,265 +51,6 @@
       ],
       "references": [
         "https://www.nmns.edu.tw/ch/visit/ticket/"
-      ]
-    },
-    {
-      "id": "moc-965b69c872ef396fcbb1",
-      "feed": 6,
-      "title": "第三特展室（兒童館）：客庄遊樂去－探索客庄生活智慧及節慶生活",
-      "city": "苗栗",
-      "venue": "臺灣客家文化館（客家委員會客家文化發展中心）",
-      "address": "苗栗縣銅鑼鄉銅科南路6號",
-      "start": "2026-01-01",
-      "end": "2026-12-31",
-      "time": "09:00–17:00",
-      "range": true,
-      "sessions": [
-        {
-          "start": "2026-01-01",
-          "end": "2026-12-31",
-          "time": "09:00–17:00",
-          "range": true
-        }
-      ],
-      "price": "免費",
-      "cost": "免費",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "親子展覽",
-      "description": "臺灣客家文化館兒童館以「客庄遊樂去」為主軸，探索客庄生活智慧及節慶文化，將展區規劃分為「客家美食擂台」、「擂茶DIY」、「好客龍VR體驗館」、「土地生活區」…",
-      "age": "依主辦單位公告",
-      "notes": "展期內可能有休館日，出發前請確認開館時間。VR 體驗需出示好客劇場入場券。",
-      "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=690ba12c26b324253c0dabcc",
-      "source": "文化部 iCulture",
-      "image": ""
-    },
-    {
-      "id": "moc-a507244c6b6b365b300f",
-      "feed": 6,
-      "title": "常設展 《魔幻森林─文山劇場工作坊》",
-      "city": "台北",
-      "venue": "臺北市藝文推廣處-文山劇場",
-      "address": "臺北市文山區景文街32號",
-      "start": "2026-01-01",
-      "end": "2026-12-31",
-      "time": "09:00–17:00",
-      "range": true,
-      "sessions": [
-        {
-          "start": "2026-01-01",
-          "end": "2026-12-31",
-          "time": "09:00–17:00",
-          "range": true
-        }
-      ],
-      "price": "免費",
-      "cost": "免費",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "親子展覽",
-      "description": "本展覽在文山劇場兒童戲劇及親子藝文活動的定位下，以趣味、創意、互動的展覽設計為前提，帶領學童由後臺出發，進入後臺各部門到前臺表演區的各項劇場體驗…",
-      "age": "依主辦單位公告",
-      "notes": "展期內可能有休館日，出發前請確認開館時間。",
-      "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a17562f26b3243414cccbd1",
-      "source": "文化部 iCulture",
-      "image": ""
-    },
-    {
-      "id": "moc-fb905d749f293395ef22",
-      "feed": 6,
-      "title": "「開箱大溪」常設展",
-      "city": "桃園",
-      "venue": "桃園市立大溪木藝生態博物館-大溪歷史館",
-      "address": "桃園市大溪區普濟路17、19、21、23號",
-      "start": "2026-01-01",
-      "end": "2026-12-31",
-      "time": "09:30–17:00",
-      "range": true,
-      "sessions": [
-        {
-          "start": "2026-01-01",
-          "end": "2026-12-31",
-          "time": "09:30–17:00",
-          "range": true
-        }
-      ],
-      "price": "免費",
-      "cost": "免費",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "親子展覽",
-      "description": "「開箱大溪」，看見大溪如何發展、大溪人如何經營地方的故事，從個人、家族或不同組織百年來發展及經營地方的角度切入，帶領大家逐步認識大溪土地與人的故事。",
-      "age": "依主辦單位公告",
-      "notes": "展期內可能有休館日，出發前請確認開館時間。",
-      "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=698e24b626b32454e437c96c",
-      "source": "文化部 iCulture",
-      "image": ""
-    },
-    {
-      "id": "moc-012089df2a6b7fe00d90",
-      "feed": 7,
-      "title": "新瓦屋【Mr. One Cajon】親子共創 X 木箱鼓講座",
-      "city": "新竹",
-      "venue": "新瓦屋客家文化保存區",
-      "address": "新竹縣竹北市文興路一段123號",
-      "start": "2026-01-01",
-      "end": "2026-12-31",
-      "time": "10:00–21:00",
-      "range": true,
-      "sessions": [
-        {
-          "start": "2026-01-01",
-          "end": "2026-12-31",
-          "time": "10:00–21:00",
-          "range": true
-        }
-      ],
-      "price": "付費",
-      "cost": "個人班 一期4堂 / 3,200元，團體班 一期4堂 / 1,800元，單堂費用請另洽主辦。",
-      "setting": "待確認",
-      "inferredSetting": false,
-      "category": "手作體驗",
-      "description": "專業老師帶著你一起玩藝術！ 激發出你內心狂野的靈魂吧！ Mr.One X 單堂體驗課✨熱情招募音樂新血 Mr.One X 馬賽克杯墊✨歡迎預約手作體驗",
-      "age": "依主辦單位公告",
-      "notes": "日期為活動期間，非每日舉辦，請先確認場次與預約方式。",
-      "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69ebd96026b3242a48a9e6b5",
-      "source": "文化部 iCulture",
-      "image": ""
-    },
-    {
-      "id": "moc-6d0a9bfe6367d7a23c79",
-      "feed": 6,
-      "title": "桃園市土地公文化館常設展-201兒童互動空間",
-      "city": "桃園",
-      "venue": "桃園市土地公文化館",
-      "address": "桃園市桃園區三民路一段100號",
-      "start": "2026-01-02",
-      "end": "2026-12-31",
-      "time": "09:00–17:00",
-      "range": true,
-      "sessions": [
-        {
-          "start": "2026-01-02",
-          "end": "2026-12-31",
-          "time": "09:00–17:00",
-          "range": true
-        }
-      ],
-      "price": "免費",
-      "cost": "免費",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "親子展覽",
-      "description": "201兒童互動空間以親子互動遊戲為主題，透過多媒體小遊戲、主題繪本閱讀、文創商品多樣選擇，讓小朋友動手操作學習，從遊戲中了解土地公及祭祀的小知識。",
-      "age": "依主辦單位公告",
-      "notes": "展期內可能有休館日，出發前請確認開館時間。",
-      "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6973eb0b26b32454e437c3ec",
-      "source": "文化部 iCulture",
-      "image": ""
-    },
-    {
-      "id": "moc-a2ea6234a45c2782f3c9",
-      "feed": 6,
-      "title": "「觸見陶光-用雙手感受陶藝之美」常態展",
-      "city": "苗栗",
-      "venue": "苗栗陶瓷農創園區 苗栗陶瓷博物館",
-      "address": "苗栗縣公館鄉14鄰館南352號",
-      "start": "2026-04-17",
-      "end": "2026-12-31",
-      "time": "09:00–17:00",
-      "range": true,
-      "sessions": [
-        {
-          "start": "2026-04-17",
-          "end": "2026-12-31",
-          "time": "09:00–17:00",
-          "range": true
-        }
-      ],
-      "price": "免費",
-      "cost": "免費",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "親子展覽",
-      "description": "苗栗陶瓷博物館即日起於一樓常態展區，推出全新展覽，嘗試打破博物館觀展以視覺為主的限制，應用3D掃描與列印技術，打造可觸摸的陶藝模型…",
-      "age": "依主辦單位公告",
-      "notes": "展期內可能有休館日，出發前請確認開館時間。",
-      "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=69e284d026b3242a48a9e506",
-      "source": "文化部 iCulture",
-      "image": ""
-    },
-    {
-      "id": "moc-173c91f818d0981669ac",
-      "feed": 6,
-      "title": "新瓦屋童樂繪「寫生比賽得獎作品展」",
-      "city": "新竹",
-      "venue": "新瓦屋客家文化保存區",
-      "address": "新竹縣竹北市文興路一段123號",
-      "start": "2026-04-18",
-      "end": "2026-12-31",
-      "time": "08:00–20:00",
-      "range": true,
-      "sessions": [
-        {
-          "start": "2026-04-18",
-          "end": "2026-12-31",
-          "time": "08:00–20:00",
-          "range": true
-        }
-      ],
-      "price": "免費",
-      "cost": "免費",
-      "setting": "待確認",
-      "inferredSetting": false,
-      "category": "親子展覽",
-      "description": "首屆新瓦屋寫生比賽迎來超過300位小小藝術家共襄盛舉 孩子們用最純真的筆觸，勾勒出自己心中獨一無二的新瓦屋，在評審老師熱烈討論下，最終決選出39件優秀作品！",
-      "age": "依主辦單位公告",
-      "notes": "展期內可能有休館日，出發前請確認開館時間。",
-      "url": "https://cloud.culture.tw/frontsite/inquiry/eventInquiryAction.do?method=showEventDetail&uid=6a2b06f226b3243414ccd16b",
-      "source": "文化部 iCulture",
-      "image": ""
-    },
-    {
-      "id": "moc-2bdd5ceb7cc35e6f4d9a",
-      "feed": 6,
-      "title": "從前從前－繪說童話郵票特展",
-      "city": "台北",
-      "venue": "郵政博物館臺北館特展室",
-      "address": "臺北市中正區忠孝西路1段114號2樓",
-      "start": "2026-07-11",
-      "end": "2027-01-03",
-      "time": "09:00–17:00",
-      "range": true,
-      "sessions": [
-        {
-          "start": "2026-07-11",
-          "end": "2027-01-03",
-          "time": "09:00–17:00",
-          "range": true
-        }
-      ],
-      "price": "免費",
-      "cost": "免費",
-      "setting": "室內",
-      "inferredSetting": true,
-      "category": "親子展覽",
-      "description": "跟著格林童話和安徒生的故事走進郵票世界，從繪本、立體書和各國郵票找出熟悉的童話角色。",
-      "age": "依主辦單位公告",
-      "notes": "週一休館，16:30 停止入場。展場在臺北車站附近的臺北館。",
-      "url": "https://museum.post.gov.tw/post/Postal_Museum/museum/index.jsp?ID=131&control_type=page&MA_Id=563F2F50-33AC-49B6-B34E-A93E019D3932",
-      "source": "郵政博物館臺北館",
-      "image": "",
-      "days": [
-        0,
-        2,
-        3,
-        4,
-        5,
-        6
-      ],
-      "references": [
-        "https://museum.post.gov.tw/post/Postal_Museum/museum/north/map.jsp"
       ]
     },
     {
@@ -377,19 +120,61 @@
       "image": "https://cloud.culture.tw/e_new_upload/signinImage/2026-12-07/7f6ff24f-a82f-4639-8c95-d35a076d8923/%E7%BE%8A%E7%BE%8A%E5%BE%97%E6%84%8F-_1024X768.jpg"
     },
     {
+      "id": "moc-2bdd5ceb7cc35e6f4d9a",
+      "feed": 6,
+      "title": "從前從前－繪說童話郵票特展",
+      "city": "台北",
+      "venue": "郵政博物館臺北館特展室",
+      "address": "臺北市中正區忠孝西路1段114號2樓",
+      "start": "2027-01-01",
+      "end": "2027-01-03",
+      "time": "09:00–17:00",
+      "range": true,
+      "sessions": [
+        {
+          "start": "2027-01-01",
+          "end": "2027-01-03",
+          "time": "09:00–17:00",
+          "range": true
+        }
+      ],
+      "price": "免費",
+      "cost": "免費",
+      "setting": "室內",
+      "inferredSetting": true,
+      "category": "親子展覽",
+      "description": "跟著格林童話和安徒生的故事走進郵票世界，從繪本、立體書和各國郵票找出熟悉的童話角色。",
+      "age": "依主辦單位公告",
+      "notes": "週一休館，16:30 停止入場。展場在臺北車站附近的臺北館。",
+      "url": "https://museum.post.gov.tw/post/Postal_Museum/museum/index.jsp?ID=131&control_type=page&MA_Id=563F2F50-33AC-49B6-B34E-A93E019D3932",
+      "source": "郵政博物館臺北館",
+      "image": "",
+      "days": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "references": [
+        "https://museum.post.gov.tw/post/Postal_Museum/museum/north/map.jsp"
+      ]
+    },
+    {
       "id": "moc-4a34066e818c9177230d",
       "feed": 4,
       "title": "科博館《古代人說故事》南屯山仔腳遺址出土的鐵刀首亮相!",
       "city": "台中",
       "venue": "國立自然科學博物館 人類文化廳二樓",
       "address": "臺中市北區館前路一號",
-      "start": "2026-12-31",
+      "start": "2027-01-01",
       "end": "2028-12-31",
       "time": "09:00–17:00",
       "range": true,
       "sessions": [
         {
-          "start": "2026-12-31",
+          "start": "2027-01-01",
           "end": "2028-12-31",
           "time": "09:00–17:00",
           "range": true
@@ -438,13 +223,13 @@
         }
       ],
       "price": "免費",
-      "cost": "近距離觀賞區免費預約入場。合拍需另購指定商品滿 799 元。",
+      "cost": "近距離觀賞區免費，須事先預約，已於 12 月 31 日截止。合拍券另須於當天 13:00 起在現場購買指定系列商品滿 799 元，限 50 張，每張最多 3 人入席。",
       "setting": "戶外",
       "inferredSetting": true,
       "category": "劇場表演",
       "age": "依主辦單位公告",
       "description": "和孩子到台茂公園 圓形廣場參加「碰碰狐&鯊魚寶寶見面會」，一起欣賞舞台演出。",
-      "notes": "預約時間 即日起~12/31(四) (或額滿為止)。每人都須報名，含嬰幼兒。觀賞區席地而坐，禁止推車入場。請在開演前 5 分鐘完成報到。遇雨取消。",
+      "notes": "含嬰幼兒在內，每人都須事先報名，現場不接受臨時增補。請於 14:55 前報到入場。觀賞區席地而坐，禁止推車入場。遇雨取消。",
       "source": "台茂購物中心",
       "image": "https://www.taimall.com.tw/data/news/1796353008G2SFV_0.jpg",
       "url": "https://www.taimall.com.tw/news.php?act=view&no=558&cid=4",
@@ -514,13 +299,13 @@
         }
       ],
       "price": "免費",
-      "cost": "近距離觀賞區免費預約入場。",
+      "cost": "近距離觀賞區免費，須事先預約，已於 12 月 31 日截止。",
       "setting": "戶外",
       "inferredSetting": true,
       "category": "劇場表演",
       "age": "依主辦單位公告",
       "description": "和孩子到台茂公園 圓形廣場參加「波力安寶見面會」，一起欣賞舞台演出。",
-      "notes": "合拍券限兒童卡會員，須出示台茂 App 查驗資格。預約時間 即日起~12/31(四) (或額滿為止)。每人都須報名，含嬰幼兒。觀賞區席地而坐，禁止推車入場。請在開演前 5 分鐘完成報到。遇雨取消。",
+      "notes": "含嬰幼兒在內，每人都須事先報名，現場不接受臨時增補。請於 14:55 前報到入場。觀賞區席地而坐，禁止推車入場。遇雨取消。合拍券限已完成註記的 MORE 利兒童卡會員，13:50 起出示台茂 App 查驗（截圖無效），14:00 起排隊領券，限 30 張，每人限領 1 張，每張最多 3 人入席。",
       "source": "台茂購物中心",
       "image": "https://www.taimall.com.tw/data/news/1796370327CC13E_0.jpg",
       "url": "https://www.taimall.com.tw/news.php?act=view&no=573&cid=4",
@@ -1645,6 +1430,48 @@
       "image": "https://s3.resource.opentix.life/upload/program/1793259052655fQoi6NWH6c.png"
     },
     {
+      "id": "skm-389b5f43271f5deb3b2d",
+      "feed": "skm",
+      "retail": true,
+      "title": "【2027春節】超級萌寶爭霸賽",
+      "city": "台北",
+      "venue": "新光三越台北天母店 一館 6F",
+      "address": "台北市士林區天母東路68號",
+      "start": "2027-02-20",
+      "end": "2027-02-20",
+      "time": "13:00–13:30",
+      "range": false,
+      "sessions": [
+        {
+          "start": "2027-02-20",
+          "end": "2027-02-20",
+          "time": "13:00–13:30",
+          "range": false
+        },
+        {
+          "start": "2027-02-20",
+          "end": "2027-02-20",
+          "time": "14:00–14:30",
+          "range": false
+        }
+      ],
+      "price": "付費",
+      "cost": "每位參賽寶寶報名費 100 元。",
+      "setting": "室內",
+      "inferredSetting": true,
+      "category": "其他活動",
+      "description": "寶寶有 60 秒爬到終點或完成搬運挑戰。爬爬樂 12:30 報到、13:00 開賽，搬搬樂 13:30 報到、14:00 開賽。",
+      "age": "爬爬樂限 2026/01/01 至 2026/07/31 出生，搬搬樂限 2025/02/01 至 2026/01/31 出生。",
+      "notes": "2 月 18 日截止報名，每場限 20 名。寶寶須脫鞋，建議穿防滑襪。家長只能在終點引導，不可進入賽道。報名前請留意主辦單位的肖像使用條款。",
+      "url": "https://www.skm.com.tw/page/151/202609170050",
+      "source": "新光三越",
+      "references": [
+        "https://www.skm.com.tw/branch/4/1151",
+        "https://worldfamily.com.tw/events/lkobc2702202/"
+      ],
+      "image": "https://img.skmbuy.com.tw/App_Images/727/Page/2026/1231/a4007ffc-6dd3-4c98-a817-66f6b1502252.jpg.webp"
+    },
+    {
       "id": "moc-04a7f279b76d82581cee",
       "feed": 4,
       "title": "移動故事屋《故事歷險記》沉浸式互動體感親子劇場─動畫體驗場",
@@ -2024,7 +1851,7 @@
       "category": "故事閱讀",
       "description": "𝟐𝟎𝟐𝟕/𝟎𝟐/𝟐𝟎-𝟎𝟑/𝟏𝟗╲移動故事屋即將於臺北兒童新樂園 𝘿.𝘿.𝘽𝙤𝙭 劇場與大小朋友見面╱◟來看戲順便踩點兒童樂園、科教館、天…",
       "age": "3歲",
-      "notes": "一人一票。請先確認剩餘票券及兒童入場規定。",
+      "notes": "一人一票。部分場次在更新時已售完，請留意釋票。請先確認剩餘票券及兒童入場規定。",
       "url": "https://www.opentix.life/program/2133388220431294465",
       "source": "OPENTIX 兩廳院文化生活",
       "image": "https://s3.resource.opentix.life/upload/program/1798083452465soHyqwZbsa.png"
